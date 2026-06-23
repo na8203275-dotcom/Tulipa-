@@ -1,0 +1,2052 @@
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --tulipa-offwhite: #FAF7F4;
+    --tulipa-cream: #F5EFE8;
+    --tulipa-pink-light: #F9E8EF;
+    --tulipa-pink: #E8A0B8;
+    --tulipa-pink-deep: #C96A8A;
+    --tulipa-pink-accent: #B85076;
+    --tulipa-rose: #8B3356;
+    --tulipa-text: #2C1A22;
+    --tulipa-text-mid: #6B4257;
+    --tulipa-text-light: #A07890;
+    --tulipa-border: rgba(180, 100, 130, 0.15);
+    --tulipa-border-mid: rgba(180, 100, 130, 0.25);
+  }
+  body { font-family: 'Cormorant Garamond', Georgia, serif; background: var(--tulipa-offwhite); color: var(--tulipa-text); }
+  .sans { font-family: 'Jost', 'Inter', system-ui, sans-serif; }
+
+  /* TOP BAR */
+  .topbar { background: var(--tulipa-rose); color: #FAF7F4; text-align: center; padding: 8px 24px; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1.5px; }
+
+  /* NAV */
+  nav { background: var(--tulipa-offwhite); border-bottom: 1px solid var(--tulipa-border-mid); padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; }
+  .nav-logo-name { font-size: 28px; font-weight: 700; color: var(--tulipa-rose); letter-spacing: 3px; line-height: 1; }
+  .nav-logo-tag { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 3px; color: var(--tulipa-text-light); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 28px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1px; }
+  .nav-links a { color: var(--tulipa-text-mid); text-decoration: none; cursor: pointer; transition: color 0.2s; padding-bottom: 2px; border-bottom: 1px solid transparent; }
+  .nav-links a:hover, .nav-links a.active { color: var(--tulipa-rose); border-bottom-color: var(--tulipa-pink-deep); }
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .nav-btn { background: none; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-mid); display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 4px; transition: all 0.2s; }
+  .nav-btn:hover { background: var(--tulipa-pink-light); color: var(--tulipa-rose); }
+  .nav-btn-primary { background: var(--tulipa-rose); color: #fff; padding: 8px 20px; border-radius: 4px; font-size: 12px; letter-spacing: 1px; border: none; cursor: pointer; font-family: 'Jost', sans-serif; transition: all 0.2s; }
+  .nav-btn-primary:hover { background: var(--tulipa-pink-accent); }
+  .cart-badge { background: var(--tulipa-pink-deep); color: white; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; font-family: 'Jost', sans-serif; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #FAF0F4 0%, #F5EAF0 40%, #EDD8E8 100%); padding: 80px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 480px; }
+  .hero-text { max-width: 480px; }
+  .hero-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--tulipa-pink-deep); text-transform: uppercase; margin-bottom: 20px; }
+  .hero-title { font-size: 64px; line-height: 1.05; color: var(--tulipa-rose); margin-bottom: 24px; font-weight: 400; }
+  .hero-title em { font-style: italic; color: var(--tulipa-pink-accent); }
+  .hero-sub { font-family: 'Jost', sans-serif; font-size: 15px; line-height: 1.7; color: var(--tulipa-text-mid); margin-bottom: 36px; max-width: 360px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--tulipa-rose); color: #FAF7F4; border: none; padding: 14px 32px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1.5px; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--tulipa-pink-accent); }
+  .btn-outline { background: none; color: var(--tulipa-rose); border: 1px solid var(--tulipa-rose); padding: 14px 32px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1.5px; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .btn-outline:hover { background: var(--tulipa-pink-light); }
+  .hero-visual { flex-shrink: 0; display: flex; gap: 16px; align-items: flex-end; }
+  .hero-card { background: white; border: 1px solid var(--tulipa-border-mid); border-radius: 12px; padding: 20px; text-align: center; width: 130px; }
+  .hero-card-icon { font-size: 36px; margin-bottom: 8px; }
+  .hero-card-name { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-mid); letter-spacing: 0.5px; }
+  .hero-card:nth-child(2) { transform: translateY(-20px); background: var(--tulipa-pink-light); }
+  .hero-card:nth-child(3) { transform: translateY(10px); }
+
+  /* MARQUEE */
+  .marquee-bar { background: var(--tulipa-pink-light); padding: 12px 0; overflow: hidden; border-top: 1px solid var(--tulipa-border); border-bottom: 1px solid var(--tulipa-border); }
+  .marquee-inner { display: flex; gap: 48px; animation: marquee 22s linear infinite; white-space: nowrap; }
+  .marquee-item { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--tulipa-text-mid); text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--tulipa-pink-deep); flex-shrink: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION HEADER */
+  .section-header { text-align: center; padding: 56px 24px 40px; }
+  .section-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--tulipa-pink-deep); text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-size: 38px; color: var(--tulipa-rose); font-weight: 400; margin-bottom: 12px; }
+  .section-desc { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-light); max-width: 460px; margin: 0 auto; line-height: 1.7; }
+
+  /* FILTERS */
+  .filter-bar { display: flex; gap: 10px; justify-content: center; padding: 0 24px 32px; flex-wrap: wrap; }
+  .filter-btn { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1px; padding: 8px 20px; border: 1px solid var(--tulipa-border-mid); border-radius: 20px; background: white; color: var(--tulipa-text-mid); cursor: pointer; transition: all 0.2s; }
+  .filter-btn:hover, .filter-btn.active { background: var(--tulipa-rose); color: white; border-color: var(--tulipa-rose); }
+
+  /* PRODUCTS GRID */
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
+  .product-card { background: white; border: 1px solid var(--tulipa-border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.25s; position: relative; }
+  .product-card:hover { border-color: var(--tulipa-pink); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(180,80,120,0.1); }
+  .product-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 56px; position: relative; }
+  .product-badge { position: absolute; top: 12px; left: 12px; background: var(--tulipa-rose); color: white; font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 1px; padding: 3px 10px; border-radius: 2px; }
+  .product-badge.new { background: var(--tulipa-pink-deep); }
+  .product-badge.sale { background: #C96A8A; }
+  .product-wishlist { position: absolute; top: 10px; right: 10px; background: white; border: 1px solid var(--tulipa-border-mid); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+  .product-wishlist:hover { background: var(--tulipa-pink-light); }
+  .product-info { padding: 14px 16px; }
+  .product-cat { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 2px; color: var(--tulipa-text-light); text-transform: uppercase; margin-bottom: 4px; }
+  .product-name { font-size: 17px; color: var(--tulipa-text); margin-bottom: 6px; font-weight: 600; }
+  .product-stars { color: var(--tulipa-pink-deep); font-size: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+  .product-stars span { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-light); }
+  .product-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Jost', sans-serif; font-size: 16px; font-weight: 600; color: var(--tulipa-rose); }
+  .product-old-price { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); text-decoration: line-through; margin-left: 6px; }
+  .product-add { background: var(--tulipa-pink-light); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--tulipa-rose); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .product-add:hover { background: var(--tulipa-rose); color: white; }
+
+  /* PRODUCT DETAIL PAGE */
+  .product-detail { max-width: 1100px; margin: 0 auto; padding: 48px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .detail-img-main { background: var(--tulipa-cream); border-radius: 16px; height: 400px; display: flex; align-items: center; justify-content: center; font-size: 120px; margin-bottom: 12px; }
+  .detail-thumbs { display: flex; gap: 10px; }
+  .detail-thumb { width: 72px; height: 72px; background: var(--tulipa-pink-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; border: 2px solid transparent; }
+  .detail-thumb.active { border-color: var(--tulipa-rose); }
+  .detail-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--tulipa-pink-deep); text-transform: uppercase; margin-bottom: 10px; }
+  .detail-name { font-size: 36px; color: var(--tulipa-rose); margin-bottom: 8px; font-weight: 400; line-height: 1.2; }
+  .detail-stars { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .detail-stars-icons { color: var(--tulipa-pink-deep); font-size: 15px; }
+  .detail-review-count { font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-light); }
+  .detail-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .detail-price { font-family: 'Jost', sans-serif; font-size: 32px; font-weight: 700; color: var(--tulipa-rose); }
+  .detail-old { font-family: 'Jost', sans-serif; font-size: 18px; color: var(--tulipa-text-light); text-decoration: line-through; }
+  .detail-desc { font-family: 'Jost', sans-serif; font-size: 14px; line-height: 1.8; color: var(--tulipa-text-mid); margin-bottom: 24px; }
+  .detail-shades { margin-bottom: 24px; }
+  .detail-shades-label { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--tulipa-text-light); margin-bottom: 10px; }
+  .shade-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .shade { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+  .shade.active, .shade:hover { border-color: var(--tulipa-rose); transform: scale(1.15); }
+  .detail-qty { display: flex; align-items: center; gap: 0; margin-bottom: 24px; border: 1px solid var(--tulipa-border-mid); border-radius: 6px; width: fit-content; overflow: hidden; }
+  .qty-btn { background: none; border: none; width: 40px; height: 40px; font-size: 18px; cursor: pointer; color: var(--tulipa-text-mid); font-family: 'Jost', sans-serif; transition: background 0.2s; }
+  .qty-btn:hover { background: var(--tulipa-pink-light); }
+  .qty-val { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); padding: 0 16px; border-left: 1px solid var(--tulipa-border); border-right: 1px solid var(--tulipa-border); }
+  .detail-actions { display: flex; gap: 12px; margin-bottom: 28px; }
+  .btn-atc { background: var(--tulipa-rose); color: white; border: none; padding: 14px 32px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1.5px; border-radius: 4px; cursor: pointer; flex: 1; transition: all 0.2s; }
+  .btn-atc:hover { background: var(--tulipa-pink-accent); }
+  .btn-wish { background: none; border: 1px solid var(--tulipa-border-mid); padding: 14px 18px; border-radius: 4px; cursor: pointer; font-size: 18px; transition: all 0.2s; color: var(--tulipa-pink-deep); }
+  .btn-wish:hover { background: var(--tulipa-pink-light); }
+  .detail-perks { display: flex; gap: 20px; flex-wrap: wrap; }
+  .perk { display: flex; align-items: center; gap: 8px; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); }
+  .perk i { color: var(--tulipa-pink-deep); font-size: 16px; }
+
+  /* BREADCRUMB */
+  .breadcrumb { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); padding: 24px 40px 0; max-width: 1200px; margin: 0 auto; }
+  .breadcrumb a { color: var(--tulipa-pink-deep); cursor: pointer; text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* TRUST BADGES */
+  .trust-section { background: var(--tulipa-cream); padding: 48px 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  .trust-item i { font-size: 28px; color: var(--tulipa-pink-deep); margin-bottom: 12px; }
+  .trust-item-title { font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; color: var(--tulipa-text); margin-bottom: 4px; letter-spacing: 0.5px; }
+  .trust-item-sub { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); line-height: 1.5; }
+
+  /* FEATURED BANNER */
+  .featured-banner { background: linear-gradient(135deg, #F2D6E5, #E8C4D8); padding: 48px 64px; display: flex; align-items: center; justify-content: space-between; margin: 0 40px 48px; border-radius: 16px; }
+  .featured-banner-text h2 { font-size: 40px; color: var(--tulipa-rose); font-weight: 400; margin-bottom: 8px; }
+  .featured-banner-text p { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-mid); margin-bottom: 24px; }
+  .featured-banner-visual { font-size: 80px; }
+
+  /* SIGN IN MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(44,26,34,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal-box { background: white; border-radius: 16px; padding: 40px; max-width: 440px; width: 100%; position: relative; }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--tulipa-text-light); }
+  .modal-close:hover { color: var(--tulipa-text); }
+  .modal-logo { text-align: center; margin-bottom: 24px; }
+  .modal-logo-name { font-size: 32px; color: var(--tulipa-rose); letter-spacing: 3px; font-weight: 700; }
+  .modal-title { font-size: 24px; color: var(--tulipa-text); margin-bottom: 6px; text-align: center; }
+  .modal-sub { font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-light); text-align: center; margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--tulipa-text-mid); text-transform: uppercase; margin-bottom: 8px; display: block; }
+  .form-input { width: 100%; padding: 12px 16px; border: 1px solid var(--tulipa-border-mid); border-radius: 6px; font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text); outline: none; transition: border-color 0.2s; background: var(--tulipa-offwhite); }
+  .form-input:focus { border-color: var(--tulipa-pink-deep); background: white; }
+  .form-row { display: flex; gap: 12px; }
+  .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-family: 'Jost', sans-serif; font-size: 12px; }
+  .form-check { display: flex; align-items: center; gap: 8px; color: var(--tulipa-text-light); cursor: pointer; }
+  .form-check input { accent-color: var(--tulipa-rose); }
+  .form-link { color: var(--tulipa-pink-deep); cursor: pointer; text-decoration: none; }
+  .form-link:hover { text-decoration: underline; }
+  .btn-form { width: 100%; background: var(--tulipa-rose); color: white; border: none; padding: 14px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 2px; border-radius: 6px; cursor: pointer; transition: all 0.2s; margin-bottom: 16px; }
+  .btn-form:hover { background: var(--tulipa-pink-accent); }
+  .form-divider { text-align: center; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); margin-bottom: 16px; position: relative; }
+  .form-divider::before, .form-divider::after { content:''; position: absolute; top: 50%; width: 38%; height: 1px; background: var(--tulipa-border-mid); }
+  .form-divider::before { left: 0; }
+  .form-divider::after { right: 0; }
+  .btn-social { width: 100%; background: none; border: 1px solid var(--tulipa-border-mid); padding: 12px; font-family: 'Jost', sans-serif; font-size: 13px; border-radius: 6px; cursor: pointer; color: var(--tulipa-text-mid); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.2s; }
+  .btn-social:hover { background: var(--tulipa-pink-light); border-color: var(--tulipa-pink); }
+  .form-footer-text { text-align: center; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-light); margin-top: 20px; }
+  .modal-tabs { display: flex; border-bottom: 1px solid var(--tulipa-border-mid); margin-bottom: 28px; }
+  .modal-tab { flex: 1; padding: 12px; text-align: center; font-family: 'Jost', sans-serif; font-size: 13px; cursor: pointer; color: var(--tulipa-text-light); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .modal-tab.active { color: var(--tulipa-rose); border-bottom-color: var(--tulipa-rose); }
+
+  /* CART PANEL */
+  .cart-panel { position: fixed; right: 0; top: 0; height: 100%; width: 400px; background: white; box-shadow: -4px 0 24px rgba(44,26,34,0.12); z-index: 300; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; }
+  .cart-panel.open { transform: translateX(0); }
+  .cart-panel-header { padding: 24px; border-bottom: 1px solid var(--tulipa-border); display: flex; align-items: center; justify-content: space-between; }
+  .cart-panel-title { font-size: 22px; color: var(--tulipa-rose); }
+  .cart-panel-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--tulipa-text-light); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+  .cart-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--tulipa-border); }
+  .cart-item-img { width: 64px; height: 64px; background: var(--tulipa-pink-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); margin-bottom: 4px; }
+  .cart-item-sub { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); margin-bottom: 8px; }
+  .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .cart-item-price { font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 700; color: var(--tulipa-rose); }
+  .cart-item-qty { display: flex; align-items: center; gap: 8px; font-family: 'Jost', sans-serif; font-size: 13px; }
+  .cart-qty-btn { width: 24px; height: 24px; border: 1px solid var(--tulipa-border-mid); border-radius: 50%; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--tulipa-text-mid); font-size: 14px; transition: all 0.2s; }
+  .cart-qty-btn:hover { background: var(--tulipa-pink-light); border-color: var(--tulipa-pink); }
+  .cart-remove { color: var(--tulipa-text-light); cursor: pointer; font-size: 16px; background: none; border: none; }
+  .cart-remove:hover { color: var(--tulipa-pink-accent); }
+  .cart-footer { padding: 20px; border-top: 1px solid var(--tulipa-border); }
+  .cart-promo { display: flex; gap: 8px; margin-bottom: 16px; }
+  .cart-promo input { flex: 1; padding: 10px 14px; border: 1px solid var(--tulipa-border-mid); border-radius: 4px; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text); outline: none; }
+  .cart-promo input:focus { border-color: var(--tulipa-pink-deep); }
+  .cart-promo button { padding: 10px 16px; background: var(--tulipa-cream); border: 1px solid var(--tulipa-border-mid); border-radius: 4px; font-family: 'Jost', sans-serif; font-size: 12px; cursor: pointer; color: var(--tulipa-text-mid); letter-spacing: 1px; }
+  .cart-totals { margin-bottom: 16px; }
+  .cart-total-row { display: flex; justify-content: space-between; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-mid); margin-bottom: 8px; }
+  .cart-total-row.total { font-size: 16px; font-weight: 700; color: var(--tulipa-text); border-top: 1px solid var(--tulipa-border); padding-top: 12px; margin-top: 4px; }
+  .btn-checkout { width: 100%; background: var(--tulipa-rose); color: white; border: none; padding: 16px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 2px; border-radius: 6px; cursor: pointer; transition: all 0.2s; margin-bottom: 8px; }
+  .btn-checkout:hover { background: var(--tulipa-pink-accent); }
+  .btn-continue { width: 100%; background: none; color: var(--tulipa-text-mid); border: 1px solid var(--tulipa-border-mid); padding: 12px; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1.5px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+  .btn-continue:hover { background: var(--tulipa-pink-light); }
+  .cart-overlay { position: fixed; inset: 0; background: rgba(44,26,34,0.3); z-index: 299; display: none; }
+  .cart-overlay.open { display: block; }
+
+  /* CHECKOUT */
+  .checkout-page { max-width: 1100px; margin: 0 auto; padding: 40px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; }
+  .checkout-form-section { }
+  .checkout-step { background: white; border: 1px solid var(--tulipa-border); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+  .checkout-step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--tulipa-rose); color: white; display: flex; align-items: center; justify-content: center; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .step-title { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); letter-spacing: 0.5px; }
+  .payment-methods { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .pay-method { border: 1px solid var(--tulipa-border-mid); border-radius: 8px; padding: 10px 18px; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-mid); display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .pay-method.active { border-color: var(--tulipa-rose); background: var(--tulipa-pink-light); color: var(--tulipa-rose); }
+  .pay-method:hover { border-color: var(--tulipa-pink); }
+  .card-number-input { position: relative; }
+  .card-icons { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; font-size: 18px; }
+  .checkout-summary { }
+  .order-summary-card { background: white; border: 1px solid var(--tulipa-border); border-radius: 12px; padding: 24px; position: sticky; top: 90px; }
+  .order-summary-title { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); margin-bottom: 20px; letter-spacing: 0.5px; }
+  .summary-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--tulipa-border); }
+  .summary-item-img { width: 52px; height: 52px; background: var(--tulipa-pink-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; position: relative; }
+  .summary-item-qty-badge { position: absolute; top: -6px; right: -6px; background: var(--tulipa-text-mid); color: white; width: 18px; height: 18px; border-radius: 50%; font-family: 'Jost', sans-serif; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+  .summary-item-name { font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text); flex: 1; line-height: 1.4; }
+  .summary-item-price { font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; color: var(--tulipa-rose); }
+  .summary-totals { padding: 16px 0 0; }
+  .summary-row { display: flex; justify-content: space-between; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-mid); margin-bottom: 10px; }
+  .summary-row.grand-total { font-size: 16px; font-weight: 700; color: var(--tulipa-text); padding-top: 12px; border-top: 1px solid var(--tulipa-border); }
+  .secure-badges { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .secure-badge { display: flex; align-items: center; gap: 6px; font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-light); }
+  .secure-badge i { font-size: 16px; color: var(--tulipa-pink-deep); }
+  .btn-place-order { width: 100%; background: var(--tulipa-rose); color: white; border: none; padding: 16px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 2px; border-radius: 6px; cursor: pointer; margin-top: 20px; transition: all 0.2s; }
+  .btn-place-order:hover { background: var(--tulipa-pink-accent); }
+
+  /* FOOTER */
+  footer { background: var(--tulipa-rose); color: rgba(255,255,255,0.85); padding: 60px 48px 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand-name { font-size: 32px; color: white; letter-spacing: 3px; margin-bottom: 12px; font-weight: 700; }
+  .footer-brand-desc { font-family: 'Jost', sans-serif; font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.65); margin-bottom: 20px; }
+  .footer-newsletter { display: flex; gap: 0; }
+  .footer-newsletter input { flex: 1; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white; border-radius: 4px 0 0 4px; font-family: 'Jost', sans-serif; font-size: 13px; outline: none; }
+  .footer-newsletter input::placeholder { color: rgba(255,255,255,0.4); }
+  .footer-newsletter button { padding: 10px 16px; background: var(--tulipa-pink); border: none; color: white; font-family: 'Jost', sans-serif; font-size: 12px; cursor: pointer; border-radius: 0 4px 4px 0; letter-spacing: 1px; transition: background 0.2s; }
+  .footer-newsletter button:hover { background: var(--tulipa-pink-accent); }
+  .footer-col-title { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: white; margin-bottom: 16px; font-weight: 600; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a { font-family: 'Jost', sans-serif; font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; }
+  .footer-copy { font-family: 'Jost', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); }
+  .footer-social { display: flex; gap: 12px; }
+  .footer-social a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); text-decoration: none; transition: all 0.2s; cursor: pointer; }
+  .footer-social a:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* UTILITY */
+  .empty-cart { text-align: center; padding: 48px 24px; }
+  .empty-cart-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-cart-text { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-light); margin-bottom: 20px; }
+  .success-banner { background: linear-gradient(135deg, #FAF0F4, #F5EAF0); border: 1px solid var(--tulipa-border-mid); border-radius: 12px; padding: 40px; text-align: center; margin: 40px auto; max-width: 500px; }
+  .success-icon { font-size: 56px; margin-bottom: 16px; }
+  .success-title { font-size: 30px; color: var(--tulipa-rose); margin-bottom: 8px; }
+  .success-sub { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-mid); line-height: 1.7; }
+  .wishlist-count { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-light); }
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--tulipa-rose); color: white; padding: 12px 20px; border-radius: 8px; font-family: 'Jost', sans-serif; font-size: 13px; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all 0.3s; display: flex; align-items: center; gap: 10px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; padding: 40px 24px; }
+    .hero-visual { display: none; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); padding: 0 20px 40px; }
+    .trust-section { grid-template-columns: repeat(2,1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .product-detail { grid-template-columns: 1fr; padding: 24px; }
+    .checkout-page { grid-template-columns: 1fr; padding: 20px; }
+    .cart-panel { width: 100%; max-width: 360px; }
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<div id="app">
+  <!-- TOP BAR -->
+  <div class="topbar sans">✦ FREE SHIPPING ON ORDERS OVER $65 &nbsp;|&nbsp; USE CODE: TULIPA15 FOR 15% OFF ✦</div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-logo" onclick="showPage('home')">
+      <span class="nav-logo-name">TULIPA</span>
+      <span class="nav-logo-tag">Beauty & Botanicals</span>
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('products')" id="nav-products">Shop All</a>
+      <a onclick="filterAndShow('skincare')">Skincare</a>
+      <a onclick="filterAndShow('makeup')">Makeup</a>
+      <a onclick="filterAndShow('fragrance')">Fragrance</a>
+      <a onclick="filterAndShow('bodycare')">Body Care</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showModal('signin')"><i class="ti ti-user" aria-hidden="true"></i> Sign In</button>
+      <button class="nav-btn" onclick="toggleCart()">
+        <i class="ti ti-shopping-bag" aria-hidden="true"></i>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGES -->
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">New Collection 2025</p>
+        <h1 class="hero-title">Bloom into<br>your <em>finest</em><br>self</h1>
+        <p class="hero-sub">Botanically inspired beauty rituals, crafted with petal-soft care for radiant skin and luminous confidence.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('products')">SHOP THE COLLECTION</button>
+          <button class="btn-outline">OUR STORY</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card"><div class="hero-card-icon">🌸</div><div class="hero-card-name">Rose Serum</div></div>
+        <div class="hero-card"><div class="hero-card-icon">💄</div><div class="hero-card-name">Petal Lip</div></div>
+        <div class="hero-card"><div class="hero-card-icon">✨</div><div class="hero-card-name">Glow Drops</div></div>
+      </div>
+    </section>
+
+    <div class="marquee-bar">
+      <div class="marquee-inner" id="marqueeInner"></div>
+    </div>
+
+    <div class="section-header">
+      <p class="section-eyebrow">Bestsellers</p>
+      <h2 class="section-title">Most Loved</h2>
+      <p class="section-desc">Our community's forever favorites — tried, tested, and adored.</p>
+    </div>
+    <div class="products-grid" id="featured-grid"></div>
+
+    <div style="padding: 0 40px 48px; max-width: 1200px; margin: 0 auto;">
+      <div class="featured-banner">
+        <div class="featured-banner-text">
+          <h2>The Tulipa<br>Ritual Set</h2>
+          <p>Curated morning & evening routines.<br>Complete botanical bliss in one box.</p>
+          <button class="btn-primary">SHOP GIFT SETS</button>
+        </div>
+        <div class="featured-banner-visual">🌷</div>
+      </div>
+    </div>
+
+    <div class="trust-section">
+      <div class="trust-item"><i class="ti ti-truck" aria-hidden="true"></i><div class="trust-item-title sans">Free Shipping</div><div class="trust-item-sub sans">On orders above $65 worldwide</div></div>
+      <div class="trust-item"><i class="ti ti-leaf" aria-hidden="true"></i><div class="trust-item-title sans">100% Botanical</div><div class="trust-item-sub sans">Plant-powered, cruelty-free formulas</div></div>
+      <div class="trust-item"><i class="ti ti-refresh" aria-hidden="true"></i><div class="trust-item-title sans">Easy Returns</div><div class="trust-item-sub sans">30-day hassle-free returns</div></div>
+      <div class="trust-item"><i class="ti ti-shield-lock" aria-hidden="true"></i><div class="trust-item-title sans">Secure Payment</div><div class="trust-item-sub sans">256-bit SSL encrypted checkout</div></div>
+    </div>
+
+    <div class="section-header">
+      <p class="section-eyebrow">New Arrivals</p>
+      <h2 class="section-title">Just Bloomed</h2>
+      <p class="section-desc">Fresh formulas, new favorites waiting to be discovered.</p>
+    </div>
+    <div class="products-grid" id="new-arrivals-grid"></div>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">TULIPA</div>
+          <p class="footer-brand-desc">Beauty inspired by the quiet elegance of blooming tulips. Every formula carries a petal's softness and a blossom's glow.</p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Your email address">
+            <button>JOIN</button>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Shop</div>
+          <ul class="footer-links">
+            <li><a>Skincare</a></li><li><a>Makeup</a></li><li><a>Fragrance</a></li>
+            <li><a>Body Care</a></li><li><a>Gift Sets</a></li><li><a>New Arrivals</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Help</div>
+          <ul class="footer-links">
+            <li><a>Track Your Order</a></li><li><a>Returns & Exchanges</a></li>
+            <li><a>Shipping Info</a></li><li><a>FAQs</a></li><li><a>Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">About</div>
+          <ul class="footer-links">
+            <li><a>Our Story</a></li><li><a>Sustainability</a></li>
+            <li><a>Ingredients</a></li><li><a>Press</a></li><li><a>Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Tulipa Beauty. All rights reserved.</span>
+        <div class="footer-social">
+          <a aria-label="Instagram"><i class="ti ti-brand-instagram" style="font-size:16px;color:inherit"></i></a>
+          <a aria-label="TikTok"><i class="ti ti-brand-tiktok" style="font-size:16px;color:inherit"></i></a>
+          <a aria-label="Pinterest"><i class="ti ti-brand-pinterest" style="font-size:16px;color:inherit"></i></a>
+          <a aria-label="Facebook"><i class="ti ti-brand-facebook" style="font-size:16px;color:inherit"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCTS PAGE -->
+  <div id="page-products" class="page">
+    <div class="section-header">
+      <p class="section-eyebrow">Our Collection</p>
+      <h2 class="section-title">All Products</h2>
+      <p class="section-desc">Every formula blooms from nature's finest botanicals.</p>
+    </div>
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" onclick="applyFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="applyFilter('skincare', this)">Skincare</button>
+      <button class="filter-btn" onclick="applyFilter('makeup', this)">Makeup</button>
+      <button class="filter-btn" onclick="applyFilter('fragrance', this)">Fragrance</button>
+      <button class="filter-btn" onclick="applyFilter('bodycare', this)">Body Care</button>
+      <button class="filter-btn" onclick="applyFilter('sale', this)">On Sale</button>
+    </div>
+    <div class="products-grid" id="all-products-grid"></div>
+    <div style="text-align:center; padding: 0 0 60px;">
+      <button class="btn-outline" style="padding:12px 40px; font-size:12px; letter-spacing:2px;">LOAD MORE</button>
+    </div>
+    <footer>
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span class="footer-copy">© 2025 Tulipa Beauty. All rights reserved.</span>
+        <div class="footer-social">
+          <a><i class="ti ti-brand-instagram" style="font-size:16px;color:inherit"></i></a>
+          <a><i class="ti ti-brand-tiktok" style="font-size:16px;color:inherit"></i></a>
+          <a><i class="ti ti-brand-pinterest" style="font-size:16px;color:inherit"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="page-detail" class="page">
+    <div class="breadcrumb">
+      <a onclick="showPage('home')">Home</a> &nbsp;/&nbsp;
+      <a onclick="showPage('products')">Shop</a> &nbsp;/&nbsp;
+      <span id="detail-breadcrumb">Product</span>
+    </div>
+    <div class="product-detail">
+      <div>
+        <div class="detail-img-main" id="detail-img">🌸</div>
+        <div class="detail-thumbs" id="detail-thumbs"></div>
+      </div>
+      <div>
+        <p class="detail-eyebrow" id="detail-cat">Skincare</p>
+        <h1 class="detail-name" id="detail-name">Product Name</h1>
+        <div class="detail-stars">
+          <div class="detail-stars-icons">★★★★★</div>
+          <span class="detail-review-count sans">(128 reviews)</span>
+        </div>
+        <div class="detail-price-row">
+          <span class="detail-price" id="detail-price">$42.00</span>
+          <span class="detail-old" id="detail-old"></span>
+        </div>
+        <p class="detail-desc" id="detail-desc">A botanical-rich formula that nourishes and transforms your skin with every use.</p>
+        <div class="detail-shades" id="detail-shades-section">
+          <div class="detail-shades-label sans">SHADE: PETAL PINK</div>
+          <div class="shade-swatches">
+            <div class="shade active" style="background:#E8A0B8;"></div>
+            <div class="shade" style="background:#C96A8A;"></div>
+            <div class="shade" style="background:#8B3356;"></div>
+            <div class="shade" style="background:#F5C5A3;"></div>
+            <div class="shade" style="background:#E8D0A8;"></div>
+          </div>
+        </div>
+        <div class="detail-qty">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-val" id="qty-display">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-atc" id="detail-atc" onclick="addFromDetail()">ADD TO BAG</button>
+          <button class="btn-wish">♡</button>
+        </div>
+        <div class="detail-perks">
+          <div class="perk sans"><i class="ti ti-leaf" aria-hidden="true"></i> Vegan & Cruelty-Free</div>
+          <div class="perk sans"><i class="ti ti-truck" aria-hidden="true"></i> Free Shipping $65+</div>
+          <div class="perk sans"><i class="ti ti-refresh" aria-hidden="true"></i> 30-Day Returns</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="page-checkout" class="page">
+    <div style="max-width:1100px; margin:0 auto; padding:32px 40px 16px;">
+      <div class="nav-logo" onclick="showPage('home')" style="display:inline-flex; cursor:pointer; margin-bottom:8px;">
+        <span class="nav-logo-name">TULIPA</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center; font-family:'Jost',sans-serif; font-size:12px; color:var(--tulipa-text-light); margin-top:8px;">
+        <span style="color:var(--tulipa-rose); font-weight:600;">Information</span>
+        <span>›</span><span>Shipping</span><span>›</span><span>Payment</span>
+      </div>
+    </div>
+    <div class="checkout-page" id="checkout-main">
+      <div class="checkout-form-section">
+        <div class="checkout-step">
+          <div class="checkout-step-header"><div class="step-num">1</div><div class="step-title sans">CONTACT & DELIVERY</div></div>
+          <div class="form-row">
+            <div class="form-group" style="flex:1">
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" placeholder="Rose">
+            </div>
+            <div class="form-group" style="flex:1">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" placeholder="Petal">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" type="tel" placeholder="+1 (555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shipping Address</label>
+            <input class="form-input" type="text" placeholder="Street address" style="margin-bottom:8px;">
+            <div class="form-row">
+              <input class="form-input" type="text" placeholder="City" style="flex:1">
+              <input class="form-input" type="text" placeholder="State" style="width:90px;">
+              <input class="form-input" type="text" placeholder="ZIP" style="width:90px;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <select class="form-input">
+              <option>United States</option><option>United Kingdom</option>
+              <option>Canada</option><option>Australia</option><option>Egypt</option><option>UAE</option><option>France</option><option>Germany</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkout-step">
+          <div class="checkout-step-header"><div class="step-num">2</div><div class="step-title sans">SHIPPING METHOD</div></div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <label style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid var(--tulipa-border-mid); border-radius:8px; cursor:pointer; font-family:'Jost',sans-serif; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;"><input type="radio" name="shipping" checked style="accent-color:var(--tulipa-rose);"> <div><div style="font-weight:600; color:var(--tulipa-text);">Standard Shipping</div><div style="color:var(--tulipa-text-light); font-size:12px;">5-7 business days</div></div></div>
+              <span style="color:var(--tulipa-rose); font-weight:600;">FREE</span>
+            </label>
+            <label style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid var(--tulipa-border-mid); border-radius:8px; cursor:pointer; font-family:'Jost',sans-serif; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;"><input type="radio" name="shipping" style="accent-color:var(--tulipa-rose);"> <div><div style="font-weight:600; color:var(--tulipa-text);">Express Shipping</div><div style="color:var(--tulipa-text-light); font-size:12px;">2-3 business days</div></div></div>
+              <span style="font-weight:600;">$8.99</span>
+            </label>
+            <label style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid var(--tulipa-border-mid); border-radius:8px; cursor:pointer; font-family:'Jost',sans-serif; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;"><input type="radio" name="shipping" style="accent-color:var(--tulipa-rose);"> <div><div style="font-weight:600; color:var(--tulipa-text);">Overnight</div><div style="color:var(--tulipa-text-light); font-size:12px;">Next business day</div></div></div>
+              <span style="font-weight:600;">$19.99</span>
+            </label>
+          </div>
+        </div>
+        <div class="checkout-step">
+          <div class="checkout-step-header"><div class="step-num">3</div><div class="step-title sans">PAYMENT DETAILS</div></div>
+          <div class="payment-methods" id="pay-methods">
+            <div class="pay-method active" onclick="selectPayMethod(this)"><i class="ti ti-credit-card" style="font-size:16px" aria-hidden="true"></i> Card</div>
+            <div class="pay-method" onclick="selectPayMethod(this)"><span style="font-weight:700; color:#003087;">Pay</span><span style="font-weight:700; color:#009cde;">Pal</span></div>
+            <div class="pay-method" onclick="selectPayMethod(this)">🍎 Pay</div>
+            <div class="pay-method" onclick="selectPayMethod(this)"><span style="font-weight:700;">G</span> Pay</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name on Card</label>
+            <input class="form-input" type="text" placeholder="Rose Petal">
+          </div>
+          <div class="form-group card-number-input">
+            <label class="form-label">Card Number</label>
+            <input class="form-input" type="text" placeholder="1234 5678 9012 3456" style="padding-right:80px;">
+            <div class="card-icons">💳</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="flex:1">
+              <label class="form-label">Expiry Date</label>
+              <input class="form-input" type="text" placeholder="MM / YY">
+            </div>
+            <div class="form-group" style="flex:1">
+              <label class="form-label">CVV</label>
+              <input class="form-input" type="text" placeholder="···">
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:10px; font-family:'Jost',sans-serif; font-size:13px; color:var(--tulipa-text-mid); cursor:pointer;">
+            <input type="checkbox" style="accent-color:var(--tulipa-rose);"> Save card for future purchases
+          </label>
+        </div>
+      </div>
+      <div class="checkout-summary">
+        <div class="order-summary-card">
+          <div class="order-summary-title sans">ORDER SUMMARY</div>
+          <div id="checkout-items"></div>
+          <div class="summary-totals">
+            <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+            <div class="summary-row"><span>Shipping</span><span style="color:var(--tulipa-pink-deep);">Free</span></div>
+            <div class="summary-row"><span>Tax (8%)</span><span id="checkout-tax">$0.00</span></div>
+            <div class="summary-row grand-total"><span>Total</span><span id="checkout-total">$0.00</span></div>
+          </div>
+          <div class="secure-badges">
+            <div class="secure-badge sans"><i class="ti ti-lock" aria-hidden="true"></i> SSL Secure</div>
+            <div class="secure-badge sans"><i class="ti ti-shield-check" aria-hidden="true"></i> Buyer Protected</div>
+          </div>
+          <button class="btn-place-order" onclick="placeOrder()">PLACE ORDER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal-overlay" id="signin-modal" style="display:none;" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('signin')"><i class="ti ti-x"></i></button>
+      <div class="modal-logo"><span class="modal-logo-name">TULIPA</span></div>
+      <div class="modal-tabs">
+        <div class="modal-tab active" onclick="switchTab('login', this)">Sign In</div>
+        <div class="modal-tab" onclick="switchTab('register', this)">Create Account</div>
+      </div>
+      <div id="login-form">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••">
+        </div>
+        <div class="form-options">
+          <label class="form-check"><input type="checkbox"> Remember me</label>
+          <a class="form-link sans" style="font-size:12px;">Forgot password?</a>
+        </div>
+        <button class="btn-form" onclick="signIn()">SIGN IN</button>
+        <div class="form-divider sans">or continue with</div>
+        <button class="btn-social sans">🍎 Continue with Apple</button>
+        <button class="btn-social sans"><span style="font-weight:700; color:#4285F4;">G</span>&nbsp;Continue with Google</button>
+        <p class="form-footer-text sans">New to Tulipa? <a class="form-link" onclick="switchTab('register', null)">Create an account</a></p>
+      </div>
+      <div id="register-form" style="display:none;">
+        <div class="form-row">
+          <div class="form-group" style="flex:1"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="Rose"></div>
+          <div class="form-group" style="flex:1"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Petal"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+        <div class="form-group"><label class="form-label">Birthday (optional)</label><input class="form-input" type="date"></div>
+        <label style="display:flex; align-items:flex-start; gap:10px; font-family:'Jost',sans-serif; font-size:12px; color:var(--tulipa-text-light); margin-bottom:20px; cursor:pointer;">
+          <input type="checkbox" style="accent-color:var(--tulipa-rose); margin-top:2px;"> I agree to Tulipa's <a class="form-link">Terms of Service</a> and <a class="form-link">Privacy Policy</a>
+        </label>
+        <button class="btn-form" onclick="signIn()">CREATE ACCOUNT</button>
+        <p class="form-footer-text sans">Already have an account? <a class="form-link" onclick="switchTab('login', null)">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SIDE PANEL -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-panel-header">
+      <h2 class="cart-panel-title">Your Bag</h2>
+      <button class="cart-panel-close" onclick="toggleCart()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items-list"></div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-promo">
+        <input type="text" placeholder="Promo code (TULIPA15)">
+        <button>APPLY</button>
+      </div>
+      <div class="cart-totals">
+        <div class="cart-total-row"><span class="sans">Subtotal</span><span class="sans" id="cart-subtotal">$0.00</span></div>
+        <div class="cart-total-row"><span class="sans">Shipping</span><span class="sans" style="color:var(--tulipa-pink-deep);">Calculated at checkout</span></div>
+        <div class="cart-total-row total"><span>Total</span><span id="cart-total">$0.00</span></div>
+      </div>
+      <button class="btn-checkout" onclick="goToCheckout()">PROCEED TO CHECKOUT</button>
+      <button class="btn-continue" onclick="toggleCart()">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><i class="ti ti-check" style="font-size:16px;"></i> <span id="toast-msg">Added to bag</span></div>
+</div>
+
+<script>
+const products = [
+  { id:1, name:"Rose Radiance Serum", cat:"skincare", price:48, oldPrice:null, emoji:"🌸", badge:"bestseller", desc:"A lightweight vitamin C serum infused with damask rose water and hyaluronic acid. Brightens, hydrates, and visibly smooths skin within 4 weeks.", colors:["#E8A0B8","#F5C5A3","#ffffff"], isNew:false, isSale:false, rating:4.8, reviews:214 },
+  { id:2, name:"Petal Lip Tint", cat:"makeup", price:24, oldPrice:32, emoji:"💄", badge:"sale", desc:"A buildable, long-wear lip tint with a soft petal-matte finish. Enriched with rosehip oil to keep lips plump and comfortable all day.", colors:["#C96A8A","#8B3356","#E8A0B8","#D97B6A","#F5A58A"], isNew:false, isSale:true, rating:4.9, reviews:386 },
+  { id:3, name:"Tulip Glow Drops", cat:"skincare", price:36, oldPrice:null, emoji:"✨", badge:"new", desc:"A radiance-boosting face oil featuring tulip bulb extract and liquid gold micro-pearls. Mix into foundation or wear alone for a natural lit-from-within glow.", colors:["#FAD88A","#E8A0B8","#F5EAC5"], isNew:true, isSale:false, rating:4.7, reviews:91 },
+  { id:4, name:"Bloom Blush Palette", cat:"makeup", price:52, oldPrice:null, emoji:"🎨", badge:null, desc:"Five satin-finish shades from barely-there petal to deep rose, curated to complement every skin tone. Ultra-blendable mineral pigments.", colors:["#E8A0B8","#C96A8A","#8B3356","#F5C5A3","#FADADD"], isNew:false, isSale:false, rating:4.6, reviews:157 },
+  { id:5, name:"Jasmine Night Cream", cat:"skincare", price:68, oldPrice:null, emoji:"🌙", badge:"bestseller", desc:"A rich overnight repair cream with jasmine absolute, retinol complex, and ceramides. Wake up to visibly plumper, smoother skin.", colors:null, isNew:false, isSale:false, rating:4.9, reviews:302 },
+  { id:6, name:"Fleur Eau de Parfum", cat:"fragrance", price:88, oldPrice:null, emoji:"🌷", badge:"new", desc:"A luminous floral fragrance opening with bergamot and pink peony, settling into a warm base of sandalwood and white musk. 50ml.", colors:null, isNew:true, isSale:false, rating:4.8, reviews:128 },
+  { id:7, name:"Petal Soft Foundation", cat:"makeup", price:44, oldPrice:56, emoji:"🪞", badge:"sale", desc:"A skin-like medium-coverage foundation with SPF 30. Blurs pores and fine lines while treating skin with niacinamide and peptides. 30 shades.", colors:["#FAD4B0","#F0BB90","#D4956A","#B07040","#8B5030"], isNew:false, isSale:true, rating:4.5, reviews:543 },
+  { id:8, name:"Rose Body Butter", cat:"bodycare", price:38, oldPrice:null, emoji:"🧴", badge:null, desc:"A whipped, fast-absorbing body butter with Bulgarian rose oil, shea butter, and vitamin E. Leaves skin silky soft for 24 hours.", colors:null, isNew:false, isSale:false, rating:4.7, reviews:189 },
+  { id:9, name:"Hydra-Plump Eye Cream", cat:"skincare", price:56, oldPrice:null, emoji:"👁️", badge:"new", desc:"Target fine lines, dark circles, and puffiness with peptide-rich, caffeine-infused botanical eye cream. Cooling rose quartz rollerball applicator.", colors:null, isNew:true, isSale:false, rating:4.8, reviews:76 },
+  { id:10, name:"Blush & Glow Stick", cat:"makeup", price:28, oldPrice:null, emoji:"🌟", badge:null, desc:"A cream-to-powder blush and highlight duo in a twist-up stick. Perfectly pigmented, universally flattering, touch-up ready.", colors:["#F4B8C8","#E8A0B8","#C96A8A","#FAD88A"], isNew:false, isSale:false, rating:4.6, reviews:231 },
+  { id:11, name:"Botanical Micellar Water", cat:"skincare", price:22, oldPrice:28, emoji:"💧", badge:"sale", desc:"Ultra-gentle cleansing water infused with blue cornflower and aloe vera. Removes makeup, excess oil, and impurities without stripping.", colors:null, isNew:false, isSale:true, rating:4.4, reviews:418 },
+  { id:12, name:"Velvet Matte Lipstick", cat:"makeup", price:26, oldPrice:null, emoji:"💋", badge:null, desc:"Intensely pigmented matte lipstick enriched with vitamin E and evening primrose oil. All-day wear without drying. 18 shades.", colors:["#8B3356","#C96A8A","#E8A0B8","#A0182F","#5C0A20"], isNew:false, isSale:false, rating:4.7, reviews:673 },
+  { id:13, name:"Tulipa Shower Gel", cat:"bodycare", price:18, oldPrice:null, emoji:"🛁", badge:"new", desc:"A luxurious, skin-conditioning shower gel with tulip extract, coconut milk, and sweet almond oil. Light floral scent lingers softly.", colors:null, isNew:true, isSale:false, rating:4.5, reviews:143 },
+  { id:14, name:"Aura Facial Mist", cat:"skincare", price:32, oldPrice:null, emoji:"💨", badge:null, desc:"A refreshing setting and hydrating mist with rosewater, glycerin, and marine collagen. Locks in moisture and extends makeup wear.", colors:null, isNew:false, isSale:false, rating:4.6, reviews:261 },
+  { id:15, name:"Bloom Perfume Oil", cat:"fragrance", price:42, oldPrice:null, emoji:"🌺", badge:null, desc:"A concentrated roller perfume oil with rose, ylang ylang, and amber notes. Long-lasting, skin-warming, alcohol-free formula.", colors:null, isNew:false, isSale:false, rating:4.9, reviews:184 },
+  { id:16, name:"Silk Radiance Primer", cat:"makeup", price:34, oldPrice:42, emoji:"🪄", badge:"sale", desc:"A blurring, pore-minimizing primer with silk proteins and rosa centifolia extract. Creates a flawless canvas for all-day wear.", colors:null, isNew:false, isSale:true, rating:4.5, reviews:297 },
+  { id:17, name:"Petal Body Scrub", cat:"bodycare", price:30, oldPrice:null, emoji:"🌿", badge:"new", desc:"A gentle exfoliating sugar scrub with real rose petals, jojoba beads, and sweet almond oil. Buffs away dullness for silky, glowing skin.", colors:null, isNew:true, isSale:false, rating:4.7, reviews:102 },
+  { id:18, name:"Luminous Setting Powder", cat:"makeup", price:38, oldPrice:null, emoji:"🌟", badge:null, desc:"An ultra-finely milled setting and finishing powder with light-reflecting pigments. Controls shine, perfects texture, and adds a veil of radiance.", colors:["#FAF0E0","#F5DCC0","#E8C8A0","#C8A882"], isNew:false, isSale:false, rating:4.6, reviews:219 }
+];
+
+let cart = [];
+let detailQty = 1;
+let currentDetailProduct = null;
+let activeFilter = 'all';
+
+function renderStars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5 ? 1 : 0;
+  return '★'.repeat(full) + (half ? '⯨' : '') + '☆'.repeat(5 - full - half);
+}
+
+function createProductCard(p, grid) {
+  const div = document.createElement('div');
+  div.className = 'product-card';
+  const bg = p.cat === 'skincare' ? '#FEF0F5' : p.cat === 'makeup' ? '#FDF0F8' : p.cat === 'fragrance' ? '#F5F0FE' : '#F0F8EE';
+  div.innerHTML = `
+    <div class="product-img" style="background:${bg};">
+      ${p.badge ? `<div class="product-badge ${p.isNew?'new':p.isSale?'sale':''}">${p.badge.toUpperCase()}</div>` : ''}
+      <div class="product-wishlist" onclick="event.stopPropagation(); wishlistToggle(this)">♡</div>
+      <span style="font-size:52px;">${p.emoji}</span>
+    </div>
+    <div class="product-info">
+      <div class="product-cat sans">${p.cat}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-stars sans">${renderStars(p.rating)} <span>(${p.reviews})</span></div>
+      <div class="product-price-row">
+        <div><span class="product-price sans">$${p.price}</span>${p.oldPrice?`<span class="product-old-price sans">$${p.oldPrice}</span>`:''}</div>
+        <button class="product-add" onclick="event.stopPropagation(); addToCart(${p.id})">+</button>
+      </div>
+    </div>`;
+  div.onclick = () => showDetail(p);
+  grid.appendChild(div);
+}
+
+function renderFeatured() {
+  const g = document.getElementById('featured-grid');
+  g.innerHTML = '';
+  products.filter(p => p.badge === 'bestseller' || p.reviews > 200).slice(0,6).forEach(p => createProductCard(p, g));
+}
+
+function renderNewArrivals() {
+  const g = document.getElementById('new-arrivals-grid');
+  g.innerHTML = '';
+  products.filter(p => p.isNew).slice(0,4).forEach(p => createProductCard(p, g));
+}
+
+function renderAll(filter) {
+  const g = document.getElementById('all-products-grid');
+  g.innerHTML = '';
+  let list = products;
+  if (filter && filter !== 'all') {
+    if (filter === 'sale') list = products.filter(p => p.isSale);
+    else list = products.filter(p => p.cat === filter);
+  }
+  list.forEach(p => createProductCard(p, g));
+}
+
+function applyFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAll(f);
+}
+
+function filterAndShow(cat) {
+  showPage('products');
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => { b.classList.toggle('active', b.textContent.toLowerCase() === cat); });
+  renderAll(cat);
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'products') renderAll(activeFilter);
+  if (id === 'checkout') renderCheckout();
+}
+
+function showDetail(p) {
+  currentDetailProduct = p;
+  detailQty = 1;
+  document.getElementById('detail-breadcrumb').textContent = p.name;
+  document.getElementById('detail-cat').textContent = p.cat.charAt(0).toUpperCase() + p.cat.slice(1);
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-img').textContent = p.emoji;
+  document.getElementById('detail-img').style.fontSize = '120px';
+  document.getElementById('detail-price').textContent = '$' + p.price;
+  document.getElementById('detail-old').textContent = p.oldPrice ? '$' + p.oldPrice : '';
+  document.getElementById('detail-desc').textContent = p.desc;
+  document.getElementById('qty-display').textContent = '1';
+  const shadesSection = document.getElementById('detail-shades-section');
+  if (p.colors) {
+    shadesSection.style.display = 'block';
+    const sw = shadesSection.querySelector('.shade-swatches');
+    sw.innerHTML = p.colors.map((c,i) => `<div class="shade ${i===0?'active':''}" style="background:${c};" onclick="selectShade(this)"></div>`).join('');
+  } else { shadesSection.style.display = 'none'; }
+  const thumbs = document.getElementById('detail-thumbs');
+  thumbs.innerHTML = [p.emoji, '🌿', '✨'].map((e,i) => `<div class="detail-thumb ${i===0?'active':''}">${e}</div>`).join('');
+  showPage('detail');
+}
+
+function selectShade(el) {
+  el.closest('.shade-swatches').querySelectorAll('.shade').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function changeQty(d) {
+  detailQty = Math.max(1, detailQty + d);
+  document.getElementById('qty-display').textContent = detailQty;
+}
+
+function addFromDetail() {
+  if (!currentDetailProduct) return;
+  for (let i = 0; i < detailQty; i++) addToCart(currentDetailProduct.id, false);
+  showToast(`${currentDetailProduct.name} added to bag!`);
+}
+
+function addToCart(id, toast = true) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCartUI();
+  if (toast) showToast(p.name + ' added to bag!');
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+  const list = document.getElementById('cart-items-list');
+  if (cart.length === 0) {
+    list.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon">🛍️</div><p class="empty-cart-text sans">Your bag is empty.<br>Discover something beautiful.</p><button class="btn-primary" style="font-size:12px;letter-spacing:1.5px;" onclick="toggleCart(); showPage('products');">SHOP NOW</button></div>`;
+    document.getElementById('cart-footer').style.display = 'none';
+    return;
+  }
+  document.getElementById('cart-footer').style.display = 'block';
+  list.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <div class="cart-item-img">${c.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name sans">${c.name}</div>
+        <div class="cart-item-sub sans">${c.cat.charAt(0).toUpperCase()+c.cat.slice(1)}</div>
+        <div class="cart-item-bottom">
+          <span class="cart-item-price sans">$${(c.price * c.qty).toFixed(2)}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="cart-item-qty sans">
+              <button class="cart-qty-btn" onclick="updateCartQty(${c.id}, -1)">−</button>
+              <span>${c.qty}</span>
+              <button class="cart-qty-btn" onclick="updateCartQty(${c.id}, 1)">+</button>
+            </div>
+            <button class="cart-remove" onclick="removeFromCart(${c.id})"><i class="ti ti-trash" style="font-size:16px;" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  const sub = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  document.getElementById('cart-subtotal').textContent = '$' + sub.toFixed(2);
+  document.getElementById('cart-total').textContent = '$' + sub.toFixed(2);
+}
+
+function updateCartQty(id, d) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function toggleCart() {
+  document.getElementById('cart-panel').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+}
+
+function goToCheckout() {
+  if (cart.length === 0) return;
+  toggleCart();
+  showPage('checkout');
+}
+
+function renderCheckout() {
+  const items = document.getElementById('checkout-items');
+  items.innerHTML = cart.map(c => `
+    <div class="summary-item">
+      <div class="summary-item-img">${c.emoji}<div class="summary-item-qty-badge">${c.qty}</div></div>
+      <span class="summary-item-name sans">${c.name}</span>
+      <span class="summary-item-price sans">$${(c.price*c.qty).toFixed(2)}</span>
+    </div>`).join('') || '<p class="sans" style="color:var(--tulipa-text-light);font-size:13px;padding:12px 0;">No items</p>';
+  const sub = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const tax = sub * 0.08;
+  document.getElementById('checkout-subtotal').textContent = '$' + sub.toFixed(2);
+  document.getElementById('checkout-tax').textContent = '$' + tax.toFixed(2);
+  document.getElementById('checkout-total').textContent = '$' + (sub + tax).toFixed(2);
+}
+
+function placeOrder() {
+  const main = document.getElementById('checkout-main');
+  main.innerHTML = `<div style="grid-column:1/-1;"><div class="success-banner"><div class="success-icon">🌷</div><h2 class="success-title">Order Placed!</h2><p class="success-sub sans">Thank you for your Tulipa order.<br>You'll receive a confirmation email shortly.<br><br><strong>Order #TLP-${Math.floor(Math.random()*90000+10000)}</strong></p><br><button class="btn-primary" onclick="cart=[]; updateCartUI(); showPage('home');" style="font-size:12px;letter-spacing:2px;">CONTINUE SHOPPING</button></div></div>`;
+  cart = [];
+  updateCartUI();
+}
+
+function showModal(type) {
+  document.getElementById(type + '-modal').style.display = 'flex';
+}
+function closeModal(type) {
+  document.getElementById(type + '-modal').style.display = 'none';
+}
+function closeModalOutside(e) {
+  if (e.target === e.currentTarget) e.currentTarget.style.display = 'none';
+}
+
+function switchTab(tab, btn) {
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const tabs = document.querySelectorAll('.modal-tab');
+    tabs.forEach(t => { if ((tab === 'login' && t.textContent.includes('Sign')) || (tab === 'register' && t.textContent.includes('Create'))) t.classList.add('active'); });
+  }
+}
+
+function signIn() {
+  closeModal('signin');
+  showToast('Welcome to Tulipa! 🌸');
+  const btn = document.querySelector('.nav-btn');
+  if (btn) { btn.innerHTML = '<i class="ti ti-user-check" aria-hidden="true"></i> My Account'; }
+}
+
+function selectPayMethod(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function wishlistToggle(el) {
+  el.textContent = el.textContent === '♡' ? '♥' : '♡';
+  el.style.color = el.textContent === '♥' ? 'var(--tulipa-pink-deep)' : '';
+  showToast(el.textContent === '♥' ? 'Added to wishlist ♥' : 'Removed from wishlist');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+const marqueeItems = ['CRUELTY FREE','VEGAN FORMULAS','BOTANICAL INGREDIENTS','FREE SHIPPING $65+','CLEAN BEAUTY','DERMATOLOGIST TESTED','SUSTAINABLE PACKAGING','PETAL SOFT FINISH'];
+const mi = document.getElementById('marqueeInner');
+[...marqueeItems,...marqueeItems].forEach(item => {
+  const el = document.createElement('div');
+  el.className = 'marquee-item sans';
+  el.innerHTML = `<div class="marquee-dot"></div>${item}<div class="marquee-dot"></div>`;
+  mi.appendChild(el);
+});
+
+renderFeatured();
+renderNewArrivals();
+renderAll('all');
+updateCartUI();
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --tulipa-offwhite: #FAF7F4;
+    --tulipa-cream: #F5EFE8;
+    --tulipa-pink-light: #F9E8EF;
+    --tulipa-pink: #E8A0B8;
+    --tulipa-pink-deep: #C96A8A;
+    --tulipa-pink-accent: #B85076;
+    --tulipa-rose: #8B3356;
+    --tulipa-text: #2C1A22;
+    --tulipa-text-mid: #6B4257;
+    --tulipa-text-light: #A07890;
+    --tulipa-border: rgba(180, 100, 130, 0.15);
+    --tulipa-border-mid: rgba(180, 100, 130, 0.25);
+  }
+  body { font-family: 'Cormorant Garamond', Georgia, serif; background: var(--tulipa-offwhite); color: var(--tulipa-text); overflow-x: hidden; }
+  .sans { font-family: 'Jost', 'Inter', system-ui, sans-serif; }
+
+  /* TOP BAR */
+  .topbar { background: var(--tulipa-rose); color: #FAF7F4; text-align: center; padding: 8px 24px; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1.5px; }
+
+  /* NAV */
+  nav { background: var(--tulipa-offwhite); border-bottom: 1px solid var(--tulipa-border-mid); padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 72px; position: sticky; top: 0; z-index: 100; }
+  .nav-mobile-toggle { display: none; background: none; border: none; font-size: 24px; color: var(--tulipa-text-mid); cursor: pointer; padding: 4px; }
+  .nav-logo { display: flex; flex-direction: column; align-items: flex-start; cursor: pointer; }
+  .nav-logo-name { font-size: 28px; font-weight: 700; color: var(--tulipa-rose); letter-spacing: 3px; line-height: 1; }
+  .nav-logo-tag { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 3px; color: var(--tulipa-text-light); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 28px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1px; }
+  .nav-links a { color: var(--tulipa-text-mid); text-decoration: none; cursor: pointer; transition: color 0.2s; padding-bottom: 2px; border-bottom: 1px solid transparent; }
+  .nav-links a:hover, .nav-links a.active { color: var(--tulipa-rose); border-bottom-color: var(--tulipa-pink-deep); }
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .nav-btn { background: none; border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-mid); display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 4px; transition: all 0.2s; }
+  .nav-btn:hover { background: var(--tulipa-pink-light); color: var(--tulipa-rose); }
+  .nav-btn-primary { background: var(--tulipa-rose); color: #fff; padding: 8px 20px; border-radius: 4px; font-size: 12px; letter-spacing: 1px; border: none; cursor: pointer; font-family: 'Jost', sans-serif; transition: all 0.2s; }
+  .nav-btn-primary:hover { background: var(--tulipa-pink-accent); }
+  .cart-badge { background: var(--tulipa-pink-deep); color: white; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; font-family: 'Jost', sans-serif; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #FAF0F4 0%, #F5EAF0 40%, #EDD8E8 100%); padding: 80px 48px; display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 480px; }
+  .hero-text { max-width: 480px; }
+  .hero-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--tulipa-pink-deep); text-transform: uppercase; margin-bottom: 20px; }
+  .hero-title { font-size: 64px; line-height: 1.05; color: var(--tulipa-rose); margin-bottom: 24px; font-weight: 400; }
+  .hero-title em { font-style: italic; color: var(--tulipa-pink-accent); }
+  .hero-sub { font-family: 'Jost', sans-serif; font-size: 15px; line-height: 1.7; color: var(--tulipa-text-mid); margin-bottom: 36px; max-width: 360px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--tulipa-rose); color: #FAF7F4; border: none; padding: 14px 32px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1.5px; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--tulipa-pink-accent); }
+  .btn-outline { background: none; color: var(--tulipa-rose); border: 1px solid var(--tulipa-rose); padding: 14px 32px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1.5px; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+  .btn-outline:hover { background: var(--tulipa-pink-light); }
+  .hero-visual { flex-shrink: 0; display: flex; gap: 16px; align-items: flex-end; }
+  .hero-card { background: white; border: 1px solid var(--tulipa-border-mid); border-radius: 12px; padding: 20px; text-align: center; width: 130px; }
+  .hero-card-icon { font-size: 36px; margin-bottom: 8px; }
+  .hero-card-name { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-mid); letter-spacing: 0.5px; }
+  .hero-card:nth-child(2) { transform: translateY(-20px); background: var(--tulipa-pink-light); }
+  .hero-card:nth-child(3) { transform: translateY(10px); }
+
+  /* MARQUEE */
+  .marquee-bar { background: var(--tulipa-pink-light); padding: 12px 0; overflow: hidden; border-top: 1px solid var(--tulipa-border); border-bottom: 1px solid var(--tulipa-border); }
+  .marquee-inner { display: flex; gap: 48px; animation: marquee 22s linear infinite; white-space: nowrap; }
+  .marquee-item { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--tulipa-text-mid); text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--tulipa-pink-deep); flex-shrink: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION HEADER */
+  .section-header { text-align: center; padding: 56px 24px 40px; }
+  .section-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--tulipa-pink-deep); text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-size: 38px; color: var(--tulipa-rose); font-weight: 400; margin-bottom: 12px; }
+  .section-desc { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-light); max-width: 460px; margin: 0 auto; line-height: 1.7; }
+
+  /* FILTERS */
+  .filter-bar { display: flex; gap: 10px; justify-content: center; padding: 0 24px 32px; flex-wrap: wrap; }
+  .filter-btn { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1px; padding: 8px 20px; border: 1px solid var(--tulipa-border-mid); border-radius: 20px; background: white; color: var(--tulipa-text-mid); cursor: pointer; transition: all 0.2s; }
+  .filter-btn:hover, .filter-btn.active { background: var(--tulipa-rose); color: white; border-color: var(--tulipa-rose); }
+
+  /* PRODUCTS GRID */
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; padding: 0 40px 60px; max-width: 1200px; margin: 0 auto; }
+  .product-card { background: white; border: 1px solid var(--tulipa-border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.25s; position: relative; }
+  .product-card:hover { border-color: var(--tulipa-pink); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(180,80,120,0.1); }
+  .product-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 56px; position: relative; }
+  .product-badge { position: absolute; top: 12px; left: 12px; background: var(--tulipa-rose); color: white; font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 1px; padding: 3px 10px; border-radius: 2px; }
+  .product-badge.new { background: var(--tulipa-pink-deep); }
+  .product-badge.sale { background: #C96A8A; }
+  .product-wishlist { position: absolute; top: 10px; right: 10px; background: white; border: 1px solid var(--tulipa-border-mid); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+  .product-wishlist:hover { background: var(--tulipa-pink-light); }
+  .product-info { padding: 14px 16px; }
+  .product-cat { font-family: 'Jost', sans-serif; font-size: 10px; letter-spacing: 2px; color: var(--tulipa-text-light); text-transform: uppercase; margin-bottom: 4px; }
+  .product-name { font-size: 17px; color: var(--tulipa-text); margin-bottom: 6px; font-weight: 600; }
+  .product-stars { color: var(--tulipa-pink-deep); font-size: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+  .product-stars span { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-light); }
+  .product-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Jost', sans-serif; font-size: 16px; font-weight: 600; color: var(--tulipa-rose); }
+  .product-old-price { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); text-decoration: line-through; margin-left: 6px; }
+  .product-add { background: var(--tulipa-pink-light); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--tulipa-rose); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .product-add:hover { background: var(--tulipa-rose); color: white; }
+
+  /* PRODUCT DETAIL PAGE */
+  .product-detail { max-width: 1100px; margin: 0 auto; padding: 48px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .detail-img-main { background: var(--tulipa-cream); border-radius: 16px; height: 400px; display: flex; align-items: center; justify-content: center; font-size: 120px; margin-bottom: 12px; }
+  .detail-thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+  .detail-thumb { width: 72px; height: 72px; background: var(--tulipa-pink-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; border: 2px solid transparent; }
+  .detail-thumb.active { border-color: var(--tulipa-rose); }
+  .detail-eyebrow { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; color: var(--tulipa-pink-deep); text-transform: uppercase; margin-bottom: 10px; }
+  .detail-name { font-size: 36px; color: var(--tulipa-rose); margin-bottom: 8px; font-weight: 400; line-height: 1.2; }
+  .detail-stars { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .detail-stars-icons { color: var(--tulipa-pink-deep); font-size: 15px; }
+  .detail-review-count { font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-light); }
+  .detail-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .detail-price { font-family: 'Jost', sans-serif; font-size: 32px; font-weight: 700; color: var(--tulipa-rose); }
+  .detail-old { font-family: 'Jost', sans-serif; font-size: 18px; color: var(--tulipa-text-light); text-decoration: line-through; }
+  .detail-desc { font-family: 'Jost', sans-serif; font-size: 14px; line-height: 1.8; color: var(--tulipa-text-mid); margin-bottom: 24px; }
+  .detail-shades { margin-bottom: 24px; }
+  .detail-shades-label { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--tulipa-text-light); margin-bottom: 10px; }
+  .shade-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .shade { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+  .shade.active, .shade:hover { border-color: var(--tulipa-rose); transform: scale(1.15); }
+  .detail-qty { display: flex; align-items: center; gap: 0; margin-bottom: 24px; border: 1px solid var(--tulipa-border-mid); border-radius: 6px; width: fit-content; overflow: hidden; }
+  .qty-btn { background: none; border: none; width: 40px; height: 40px; font-size: 18px; cursor: pointer; color: var(--tulipa-text-mid); font-family: 'Jost', sans-serif; transition: background 0.2s; }
+  .qty-btn:hover { background: var(--tulipa-pink-light); }
+  .qty-val { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); padding: 0 16px; border-left: 1px solid var(--tulipa-border); border-right: 1px solid var(--tulipa-border); }
+  .detail-actions { display: flex; gap: 12px; margin-bottom: 28px; }
+  .btn-atc { background: var(--tulipa-rose); color: white; border: none; padding: 14px 32px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 1.5px; border-radius: 4px; cursor: pointer; flex: 1; transition: all 0.2s; }
+  .btn-atc:hover { background: var(--tulipa-pink-accent); }
+  .btn-wish { background: none; border: 1px solid var(--tulipa-border-mid); padding: 14px 18px; border-radius: 4px; cursor: pointer; font-size: 18px; transition: all 0.2s; color: var(--tulipa-pink-deep); }
+  .btn-wish:hover { background: var(--tulipa-pink-light); }
+  .detail-perks { display: flex; gap: 20px; flex-wrap: wrap; }
+  .perk { display: flex; align-items: center; gap: 8px; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); }
+  .perk i { color: var(--tulipa-pink-deep); font-size: 16px; }
+
+  /* BREADCRUMB */
+  .breadcrumb { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); padding: 24px 40px 0; max-width: 1200px; margin: 0 auto; }
+  .breadcrumb a { color: var(--tulipa-pink-deep); cursor: pointer; text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+
+  /* TRUST BADGES */
+  .trust-section { background: var(--tulipa-cream); padding: 48px 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  .trust-item i { font-size: 28px; color: var(--tulipa-pink-deep); margin-bottom: 12px; }
+  .trust-item-title { font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; color: var(--tulipa-text); margin-bottom: 4px; letter-spacing: 0.5px; }
+  .trust-item-sub { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); line-height: 1.5; }
+
+  /* FEATURED BANNER */
+  .featured-banner { background: linear-gradient(135deg, #F2D6E5, #E8C4D8); padding: 48px 64px; display: flex; align-items: center; justify-content: space-between; margin: 0 40px 48px; border-radius: 16px; }
+  .featured-banner-text h2 { font-size: 40px; color: var(--tulipa-rose); font-weight: 400; margin-bottom: 8px; }
+  .featured-banner-text p { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-mid); margin-bottom: 24px; }
+  .featured-banner-visual { font-size: 80px; }
+
+  /* SIGN IN MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(44,26,34,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal-box { background: white; border-radius: 16px; padding: 40px; max-width: 440px; width: 100%; position: relative; }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--tulipa-text-light); }
+  .modal-close:hover { color: var(--tulipa-text); }
+  .modal-logo { text-align: center; margin-bottom: 24px; }
+  .modal-logo-name { font-size: 32px; color: var(--tulipa-rose); letter-spacing: 3px; font-weight: 700; }
+  .modal-title { font-size: 24px; color: var(--tulipa-text); margin-bottom: 6px; text-align: center; }
+  .modal-sub { font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-light); text-align: center; margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--tulipa-text-mid); text-transform: uppercase; margin-bottom: 8px; display: block; }
+  .form-input { width: 100%; padding: 12px 16px; border: 1px solid var(--tulipa-border-mid); border-radius: 6px; font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text); outline: none; transition: border-color 0.2s; background: var(--tulipa-offwhite); }
+  .form-input:focus { border-color: var(--tulipa-pink-deep); background: white; }
+  .form-row { display: flex; gap: 12px; }
+  .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-family: 'Jost', sans-serif; font-size: 12px; }
+  .form-check { display: flex; align-items: center; gap: 8px; color: var(--tulipa-text-light); cursor: pointer; }
+  .form-check input { accent-color: var(--tulipa-rose); }
+  .form-link { color: var(--tulipa-pink-deep); cursor: pointer; text-decoration: none; }
+  .form-link:hover { text-decoration: underline; }
+  .btn-form { width: 100%; background: var(--tulipa-rose); color: white; border: none; padding: 14px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 2px; border-radius: 6px; cursor: pointer; transition: all 0.2s; margin-bottom: 16px; }
+  .btn-form:hover { background: var(--tulipa-pink-accent); }
+  .form-divider { text-align: center; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); margin-bottom: 16px; position: relative; }
+  .form-divider::before, .form-divider::after { content:''; position: absolute; top: 50%; width: 38%; height: 1px; background: var(--tulipa-border-mid); }
+  .form-divider::before { left: 0; }
+  .form-divider::after { right: 0; }
+  .btn-social { width: 100%; background: none; border: 1px solid var(--tulipa-border-mid); padding: 12px; font-family: 'Jost', sans-serif; font-size: 13px; border-radius: 6px; cursor: pointer; color: var(--tulipa-text-mid); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.2s; }
+  .btn-social:hover { background: var(--tulipa-pink-light); border-color: var(--tulipa-pink); }
+  .form-footer-text { text-align: center; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-light); margin-top: 20px; }
+  .modal-tabs { display: flex; border-bottom: 1px solid var(--tulipa-border-mid); margin-bottom: 28px; }
+  .modal-tab { flex: 1; padding: 12px; text-align: center; font-family: 'Jost', sans-serif; font-size: 13px; cursor: pointer; color: var(--tulipa-text-light); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .modal-tab.active { color: var(--tulipa-rose); border-bottom-color: var(--tulipa-rose); }
+
+  /* CART PANEL */
+  .cart-panel { position: fixed; right: 0; top: 0; height: 100%; width: 400px; background: white; box-shadow: -4px 0 24px rgba(44,26,34,0.12); z-index: 300; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; max-width: 100%; }
+  .cart-panel.open { transform: translateX(0); }
+  .cart-panel-header { padding: 24px; border-bottom: 1px solid var(--tulipa-border); display: flex; align-items: center; justify-content: space-between; }
+  .cart-panel-title { font-size: 22px; color: var(--tulipa-rose); }
+  .cart-panel-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--tulipa-text-light); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+  .cart-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--tulipa-border); }
+  .cart-item-img { width: 64px; height: 64px; background: var(--tulipa-pink-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); margin-bottom: 4px; }
+  .cart-item-sub { font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-light); margin-bottom: 8px; }
+  .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .cart-item-price { font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 700; color: var(--tulipa-rose); }
+  .cart-item-qty { display: flex; align-items: center; gap: 8px; font-family: 'Jost', sans-serif; font-size: 13px; }
+  .cart-qty-btn { width: 24px; height: 24px; border: 1px solid var(--tulipa-border-mid); border-radius: 50%; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--tulipa-text-mid); font-size: 14px; transition: all 0.2s; }
+  .cart-qty-btn:hover { background: var(--tulipa-pink-light); border-color: var(--tulipa-pink); }
+  .cart-remove { color: var(--tulipa-text-light); cursor: pointer; font-size: 16px; background: none; border: none; }
+  .cart-remove:hover { color: var(--tulipa-pink-accent); }
+  .cart-footer { padding: 20px; border-top: 1px solid var(--tulipa-border); }
+  .cart-promo { display: flex; gap: 8px; margin-bottom: 16px; }
+  .cart-promo input { flex: 1; padding: 10px 14px; border: 1px solid var(--tulipa-border-mid); border-radius: 4px; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text); outline: none; }
+  .cart-promo input:focus { border-color: var(--tulipa-pink-deep); }
+  .cart-promo button { padding: 10px 16px; background: var(--tulipa-cream); border: 1px solid var(--tulipa-border-mid); border-radius: 4px; font-family: 'Jost', sans-serif; font-size: 12px; cursor: pointer; color: var(--tulipa-text-mid); letter-spacing: 1px; }
+  .cart-totals { margin-bottom: 16px; }
+  .cart-total-row { display: flex; justify-content: space-between; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-mid); margin-bottom: 8px; }
+  .cart-total-row.total { font-size: 16px; font-weight: 700; color: var(--tulipa-text); border-top: 1px solid var(--tulipa-border); padding-top: 12px; margin-top: 4px; }
+  .btn-checkout { width: 100%; background: var(--tulipa-rose); color: white; border: none; padding: 16px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 2px; border-radius: 6px; cursor: pointer; transition: all 0.2s; margin-bottom: 8px; }
+  .btn-checkout:hover { background: var(--tulipa-pink-accent); }
+  .btn-continue { width: 100%; background: none; color: var(--tulipa-text-mid); border: 1px solid var(--tulipa-border-mid); padding: 12px; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 1.5px; border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+  .btn-continue:hover { background: var(--tulipa-pink-light); }
+  .cart-overlay { position: fixed; inset: 0; background: rgba(44,26,34,0.3); z-index: 299; display: none; }
+  .cart-overlay.open { display: block; }
+
+  /* CHECKOUT */
+  .checkout-page { max-width: 1100px; margin: 0 auto; padding: 40px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; }
+  .checkout-form-section { }
+  .checkout-step { background: white; border: 1px solid var(--tulipa-border); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+  .checkout-step-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--tulipa-rose); color: white; display: flex; align-items: center; justify-content: center; font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .step-title { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); letter-spacing: 0.5px; }
+  .payment-methods { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .pay-method { border: 1px solid var(--tulipa-border-mid); border-radius: 8px; padding: 10px 18px; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 12px; color: var(--tulipa-text-mid); display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+  .pay-method.active { border-color: var(--tulipa-rose); background: var(--tulipa-pink-light); color: var(--tulipa-rose); }
+  .pay-method:hover { border-color: var(--tulipa-pink); }
+  .card-number-input { position: relative; }
+  .card-icons { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; gap: 6px; font-size: 18px; }
+  .checkout-summary { }
+  .order-summary-card { background: white; border: 1px solid var(--tulipa-border); border-radius: 12px; padding: 24px; position: sticky; top: 90px; }
+  .order-summary-title { font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600; color: var(--tulipa-text); margin-bottom: 20px; letter-spacing: 0.5px; }
+  .summary-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--tulipa-border); }
+  .summary-item-img { width: 52px; height: 52px; background: var(--tulipa-pink-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; position: relative; }
+  .summary-item-qty-badge { position: absolute; top: -6px; right: -6px; background: var(--tulipa-text-mid); color: white; width: 18px; height: 18px; border-radius: 50%; font-family: 'Jost', sans-serif; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+  .summary-item-name { font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text); flex: 1; line-height: 1.4; }
+  .summary-item-price { font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; color: var(--tulipa-rose); }
+  .summary-totals { padding: 16px 0 0; }
+  .summary-row { display: flex; justify-content: space-between; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tulipa-text-mid); margin-bottom: 10px; }
+  .summary-row.grand-total { font-size: 16px; font-weight: 700; color: var(--tulipa-text); padding-top: 12px; border-top: 1px solid var(--tulipa-border); }
+  .secure-badges { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .secure-badge { display: flex; align-items: center; gap: 6px; font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-light); }
+  .secure-badge i { font-size: 16px; color: var(--tulipa-pink-deep); }
+  .btn-place-order { width: 100%; background: var(--tulipa-rose); color: white; border: none; padding: 16px; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 2px; border-radius: 6px; cursor: pointer; margin-top: 20px; transition: all 0.2s; }
+  .btn-place-order:hover { background: var(--tulipa-pink-accent); }
+
+  /* FOOTER */
+  footer { background: var(--tulipa-rose); color: rgba(255,255,255,0.85); padding: 60px 48px 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand-name { font-size: 32px; color: white; letter-spacing: 3px; margin-bottom: 12px; font-weight: 700; }
+  .footer-brand-desc { font-family: 'Jost', sans-serif; font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.65); margin-bottom: 20px; }
+  .footer-newsletter { display: flex; gap: 0; }
+  .footer-newsletter input { flex: 1; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: white; border-radius: 4px 0 0 4px; font-family: 'Jost', sans-serif; font-size: 13px; outline: none; }
+  .footer-newsletter input::placeholder { color: rgba(255,255,255,0.4); }
+  .footer-newsletter button { padding: 10px 16px; background: var(--tulipa-pink); border: none; color: white; font-family: 'Jost', sans-serif; font-size: 12px; cursor: pointer; border-radius: 0 4px 4px 0; letter-spacing: 1px; transition: background 0.2s; }
+  .footer-newsletter button:hover { background: var(--tulipa-pink-accent); }
+  .footer-col-title { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: white; margin-bottom: 16px; font-weight: 600; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a { font-family: 'Jost', sans-serif; font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-copy { font-family: 'Jost', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); }
+  .footer-social { display: flex; gap: 12px; }
+  .footer-social a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); text-decoration: none; transition: all 0.2s; cursor: pointer; }
+  .footer-social a:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* UTILITY */
+  .empty-cart { text-align: center; padding: 48px 24px; }
+  .empty-cart-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-cart-text { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-light); margin-bottom: 20px; }
+  .success-banner { background: linear-gradient(135deg, #FAF0F4, #F5EAF0); border: 1px solid var(--tulipa-border-mid); border-radius: 12px; padding: 40px; text-align: center; margin: 40px auto; max-width: 500px; width: 100%; }
+  .success-icon { font-size: 56px; margin-bottom: 16px; }
+  .success-title { font-size: 30px; color: var(--tulipa-rose); margin-bottom: 8px; }
+  .success-sub { font-family: 'Jost', sans-serif; font-size: 14px; color: var(--tulipa-text-mid); line-height: 1.7; }
+  .wishlist-count { font-family: 'Jost', sans-serif; font-size: 11px; color: var(--tulipa-text-light); }
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--tulipa-rose); color: white; padding: 12px 20px; border-radius: 8px; font-family: 'Jost', sans-serif; font-size: 13px; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all 0.3s; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 48px); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* RESPONSIVE DESIGN MEDIA QUERIES */
+  @media (max-width: 1024px) {
+    .hero { padding: 60px 32px; }
+    .hero-title { font-size: 52px; }
+    .product-detail { gap: 40px; padding: 32px; }
+  }
+
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; text-align: center; padding: 40px 24px; gap: 24px; }
+    .hero-text { max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .hero-sub { max-width: 500px; margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { display: none; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); padding: 0 20px 40px; }
+    .trust-section { grid-template-columns: repeat(2, 1fr); padding: 32px 20px; }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .product-detail { grid-template-columns: 1fr; padding: 24px; gap: 32px; }
+    .checkout-page { grid-template-columns: 1fr; padding: 20px; gap: 32px; }
+    .cart-panel { width: 100%; max-width: 400px; }
+    .featured-banner { padding: 40px; margin: 0 20px 32px; }
+    .featured-banner-text h2 { font-size: 32px; }
+    .order-summary-card { position: static; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-mobile-toggle { display: block; order: -1; margin-right: 8px; }
+    .nav-logo { margin-right: auto; }
+    .nav-links {
+      position: absolute;
+      top: 72px;
+      left: 0;
+      width: 100%;
+      background: var(--tulipa-offwhite);
+      flex-direction: column;
+      gap: 0;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--tulipa-border-mid);
+      box-shadow: 0 8px 16px rgba(44,26,34,0.06);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--tulipa-border); width: 100%; }
+    .nav-links a:last-child { border-bottom: none; }
+    .nav-actions { gap: 8px; }
+    .nav-btn { padding: 6px 8px; font-size: 12px; }
+    .nav-btn span:not(.cart-badge) { display: none; } /* Hide layout text tags for simple icons */
+    .nav-btn-primary { padding: 8px 14px; font-size: 11px; }
+
+    .hero-title { font-size: 42px; }
+    .featured-banner { flex-direction: column; text-align: center; gap: 24px; padding: 32px 20px; margin: 0 16px 32px; }
+    .featured-banner-visual { font-size: 60px; order: -1; }
+    .breadcrumb { padding: 24px 20px 0; }
+  }
+
+  @media (max-width: 480px) {
+    .topbar { font-size: 10px; padding: 6px 12px; letter-spacing: 0.5px; }
+    .nav-logo-name { font-size: 22px; letter-spacing: 2px; }
+    .nav-logo-tag { font-size: 8px; letter-spacing: 1.5px; }
+    .products-grid { grid-template-columns: 1fr; padding: 0 16px 32px; }
+    .trust-section { grid-template-columns: 1fr; gap: 24px; padding: 32px 16px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    footer { padding: 40px 20px 24px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .form-row { flex-direction: column; gap: 12px; }
+    .form-row input, .form-row .form-group { width: 100% !important; flex: none !important; }
+    .modal-box { padding: 24px 16px; }
+    .detail-img-main { height: 280px; font-size: 80px; }
+    .detail-name { font-size: 28px; }
+    .detail-price { font-size: 26px; }
+    .detail-actions { flex-direction: column; }
+    .btn-atc { width: 100%; }
+    .btn-wish { width: 100%; padding: 12px; display: flex; justify-content: center; }
+    .checkout-step { padding: 16px; }
+    .payment-methods { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .pay-method { justify-content: center; }
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<div id="app">
+  <!-- TOP BAR -->
+  <div class="topbar sans">✦ FREE SHIPPING ON ORDERS OVER $65 &nbsp;|&nbsp; USE CODE: TULIPA15 FOR 15% OFF ✦</div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <button class="nav-mobile-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
+      <i class="ti ti-menu-2"></i>
+    </button>
+    <div class="nav-logo" onclick="showPage('home')">
+      <span class="nav-logo-name">TULIPA</span>
+      <span class="nav-logo-tag">Beauty & Botanicals</span>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('products')" id="nav-products">Shop All</a>
+      <a onclick="filterAndShow('skincare')">Skincare</a>
+      <a onclick="filterAndShow('makeup')">Makeup</a>
+      <a onclick="filterAndShow('fragrance')">Fragrance</a>
+      <a onclick="filterAndShow('bodycare')">Body Care</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showModal('signin')"><i class="ti ti-user" aria-hidden="true"></i> <span>Sign In</span></button>
+      <button class="nav-btn" onclick="toggleCart()">
+        <i class="ti ti-shopping-bag" aria-hidden="true"></i>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGES -->
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">New Collection 2025</p>
+        <h1 class="hero-title">Bloom into<br>your <em>finest</em><br>self</h1>
+        <p class="hero-sub">Botanically inspired beauty rituals, crafted with petal-soft care for radiant skin and luminous confidence.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('products')">SHOP THE COLLECTION</button>
+          <button class="btn-outline">OUR STORY</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card"><div class="hero-card-icon">🌸</div><div class="hero-card-name">Rose Serum</div></div>
+        <div class="hero-card"><div class="hero-card-icon">💄</div><div class="hero-card-name">Petal Lip</div></div>
+        <div class="hero-card"><div class="hero-card-icon">✨</div><div class="hero-card-name">Glow Drops</div></div>
+      </div>
+    </section>
+
+    <div class="marquee-bar">
+      <div class="marquee-inner" id="marqueeInner"></div>
+    </div>
+
+    <div class="section-header">
+      <p class="section-eyebrow">Bestsellers</p>
+      <h2 class="section-title">Most Loved</h2>
+      <p class="section-desc">Our community's forever favorites — tried, tested, and adored.</p>
+    </div>
+    <div class="products-grid" id="featured-grid"></div>
+
+    <div style="padding: 0 40px 48px; max-width: 1200px; margin: 0 auto; width: 100%;">
+      <div class="featured-banner">
+        <div class="featured-banner-text">
+          <h2>The Tulipa<br>Ritual Set</h2>
+          <p>Curated morning & evening routines.<br>Complete botanical bliss in one box.</p>
+          <button class="btn-primary">SHOP GIFT SETS</button>
+        </div>
+        <div class="featured-banner-visual">🌷</div>
+      </div>
+    </div>
+
+    <div class="trust-section">
+      <div class="trust-item"><i class="ti ti-truck" aria-hidden="true"></i><div class="trust-item-title sans">Free Shipping</div><div class="trust-item-sub sans">On orders above $65 worldwide</div></div>
+      <div class="trust-item"><i class="ti ti-leaf" aria-hidden="true"></i><div class="trust-item-title sans">100% Botanical</div><div class="trust-item-sub sans">Plant-powered, cruelty-free formulas</div></div>
+      <div class="trust-item"><i class="ti ti-refresh" aria-hidden="true"></i><div class="trust-item-title sans">Easy Returns</div><div class="trust-item-sub sans">30-day hassle-free returns</div></div>
+      <div class="trust-item"><i class="ti ti-shield-lock" aria-hidden="true"></i><div class="trust-item-title sans">Secure Payment</div><div class="trust-item-sub sans">256-bit SSL encrypted checkout</div></div>
+    </div>
+
+    <div class="section-header">
+      <p class="section-eyebrow">New Arrivals</p>
+      <h2 class="section-title">Just Bloomed</h2>
+      <p class="section-desc">Fresh formulas, new favorites waiting to be discovered.</p>
+    </div>
+    <div class="products-grid" id="new-arrivals-grid"></div>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">TULIPA</div>
+          <p class="footer-brand-desc">Beauty inspired by the quiet elegance of blooming tulips. Every formula carries a petal's softness and a blossom's glow.</p>
+          <div class="footer-newsletter">
+            <input type="email" placeholder="Your email address">
+            <button>JOIN</button>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Shop</div>
+          <ul class="footer-links">
+            <li><a>Skincare</a></li><li><a>Makeup</a></li><li><a>Fragrance</a></li>
+            <li><a>Body Care</a></li><li><a>Gift Sets</a></li><li><a>New Arrivals</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Help</div>
+          <ul class="footer-links">
+            <li><a>Track Your Order</a></li><li><a>Returns & Exchanges</a></li>
+            <li><a>Shipping Info</a></li><li><a>FAQs</a></li><li><a>Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">About</div>
+          <ul class="footer-links">
+            <li><a>Our Story</a></li><li><a>Sustainability</a></li>
+            <li><a>Ingredients</a></li><li><a>Press</a></li><li><a>Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Tulipa Beauty. All rights reserved.</span>
+        <div class="footer-social">
+          <a aria-label="Instagram"><i class="ti ti-brand-instagram" style="font-size:16px;color:inherit"></i></a>
+          <a aria-label="TikTok"><i class="ti ti-brand-tiktok" style="font-size:16px;color:inherit"></i></a>
+          <a aria-label="Pinterest"><i class="ti ti-brand-pinterest" style="font-size:16px;color:inherit"></i></a>
+          <a aria-label="Facebook"><i class="ti ti-brand-facebook" style="font-size:16px;color:inherit"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCTS PAGE -->
+  <div id="page-products" class="page">
+    <div class="section-header">
+      <p class="section-eyebrow">Our Collection</p>
+      <h2 class="section-title">All Products</h2>
+      <p class="section-desc">Every formula blooms from nature's finest botanicals.</p>
+    </div>
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" onclick="applyFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="applyFilter('skincare', this)">Skincare</button>
+      <button class="filter-btn" onclick="applyFilter('makeup', this)">Makeup</button>
+      <button class="filter-btn" onclick="applyFilter('fragrance', this)">Fragrance</button>
+      <button class="filter-btn" onclick="applyFilter('bodycare', this)">Body Care</button>
+      <button class="filter-btn" onclick="applyFilter('sale', this)">On Sale</button>
+    </div>
+    <div class="products-grid" id="all-products-grid"></div>
+    <div style="text-align:center; padding: 0 0 60px;">
+      <button class="btn-outline" style="padding:12px 40px; font-size:12px; letter-spacing:2px;">LOAD MORE</button>
+    </div>
+    <footer>
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span class="footer-copy">© 2025 Tulipa Beauty. All rights reserved.</span>
+        <div class="footer-social">
+          <a><i class="ti ti-brand-instagram" style="font-size:16px;color:inherit"></i></a>
+          <a><i class="ti ti-brand-tiktok" style="font-size:16px;color:inherit"></i></a>
+          <a><i class="ti ti-brand-pinterest" style="font-size:16px;color:inherit"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="page-detail" class="page">
+    <div class="breadcrumb">
+      <a onclick="showPage('home')">Home</a> &nbsp;/&nbsp;
+      <a onclick="showPage('products')">Shop</a> &nbsp;/&nbsp;
+      <span id="detail-breadcrumb">Product</span>
+    </div>
+    <div class="product-detail">
+      <div>
+        <div class="detail-img-main" id="detail-img">🌸</div>
+        <div class="detail-thumbs" id="detail-thumbs"></div>
+      </div>
+      <div>
+        <p class="detail-eyebrow" id="detail-cat">Skincare</p>
+        <h1 class="detail-name" id="detail-name">Product Name</h1>
+        <div class="detail-stars">
+          <div class="detail-stars-icons">★★★★★</div>
+          <span class="detail-review-count sans">(128 reviews)</span>
+        </div>
+        <div class="detail-price-row">
+          <span class="detail-price" id="detail-price">$42.00</span>
+          <span class="detail-old" id="detail-old"></span>
+        </div>
+        <p class="detail-desc" id="detail-desc">A botanical-rich formula that nourishes and transforms your skin with every use.</p>
+        <div class="detail-shades" id="detail-shades-section">
+          <div class="detail-shades-label sans">SHADE: PETAL PINK</div>
+          <div class="shade-swatches">
+            <div class="shade active" style="background:#E8A0B8;"></div>
+            <div class="shade" style="background:#C96A8A;"></div>
+            <div class="shade" style="background:#8B3356;"></div>
+            <div class="shade" style="background:#F5C5A3;"></div>
+            <div class="shade" style="background:#E8D0A8;"></div>
+          </div>
+        </div>
+        <div class="detail-qty">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-val" id="qty-display">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-atc" id="detail-atc" onclick="addFromDetail()">ADD TO BAG</button>
+          <button class="btn-wish">♡</button>
+        </div>
+        <div class="detail-perks">
+          <div class="perk sans"><i class="ti ti-leaf" aria-hidden="true"></i> Vegan & Cruelty-Free</div>
+          <div class="perk sans"><i class="ti ti-truck" aria-hidden="true"></i> Free Shipping $65+</div>
+          <div class="perk sans"><i class="ti ti-refresh" aria-hidden="true"></i> 30-Day Returns</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="page-checkout" class="page">
+    <div style="max-width:1100px; margin:0 auto; padding:32px 40px 16px;">
+      <div class="nav-logo" onclick="showPage('home')" style="display:inline-flex; cursor:pointer; margin-bottom:8px;">
+        <span class="nav-logo-name">TULIPA</span>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center; font-family:'Jost',sans-serif; font-size:12px; color:var(--tulipa-text-light); margin-top:8px;">
+        <span style="color:var(--tulipa-rose); font-weight:600;">Information</span>
+        <span>›</span><span>Shipping</span><span>›</span><span>Payment</span>
+      </div>
+    </div>
+    <div class="checkout-page" id="checkout-main">
+      <div class="checkout-form-section">
+        <div class="checkout-step">
+          <div class="checkout-step-header"><div class="step-num">1</div><div class="step-title sans">CONTACT & DELIVERY</div></div>
+          <div class="form-row">
+            <div class="form-group" style="flex:1">
+              <label class="form-label">First Name</label>
+              <input class="form-input" type="text" placeholder="Rose">
+            </div>
+            <div class="form-group" style="flex:1">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" type="text" placeholder="Petal">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" type="tel" placeholder="+1 (555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Shipping Address</label>
+            <input class="form-input" type="text" placeholder="Street address" style="margin-bottom:8px;">
+            <div class="form-row">
+              <input class="form-input" type="text" placeholder="City" style="flex:1">
+              <input class="form-input" type="text" placeholder="State" style="width:90px;">
+              <input class="form-input" type="text" placeholder="ZIP" style="width:90px;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <select class="form-input">
+              <option>United States</option><option>United Kingdom</option>
+              <option>Canada</option><option>Australia</option><option>Egypt</option><option>UAE</option><option>France</option><option>Germany</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkout-step">
+          <div class="checkout-step-header"><div class="step-num">2</div><div class="step-title sans">SHIPPING METHOD</div></div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <label style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid var(--tulipa-border-mid); border-radius:8px; cursor:pointer; font-family:'Jost',sans-serif; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;"><input type="radio" name="shipping" checked style="accent-color:var(--tulipa-rose);"> <div><div style="font-weight:600; color:var(--tulipa-text);">Standard Shipping</div><div style="color:var(--tulipa-text-light); font-size:12px;">5-7 business days</div></div></div>
+              <span style="color:var(--tulipa-rose); font-weight:600;">FREE</span>
+            </label>
+            <label style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid var(--tulipa-border-mid); border-radius:8px; cursor:pointer; font-family:'Jost',sans-serif; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;"><input type="radio" name="shipping" style="accent-color:var(--tulipa-rose);"> <div><div style="font-weight:600; color:var(--tulipa-text);">Express Shipping</div><div style="color:var(--tulipa-text-light); font-size:12px;">2-3 business days</div></div></div>
+              <span style="font-weight:600;">$8.99</span>
+            </label>
+            <label style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border:1px solid var(--tulipa-border-mid); border-radius:8px; cursor:pointer; font-family:'Jost',sans-serif; font-size:13px;">
+              <div style="display:flex; align-items:center; gap:12px;"><input type="radio" name="shipping" style="accent-color:var(--tulipa-rose);"> <div><div style="font-weight:600; color:var(--tulipa-text);">Overnight</div><div style="color:var(--tulipa-text-light); font-size:12px;">Next business day</div></div></div>
+              <span style="font-weight:600;">$19.99</span>
+            </label>
+          </div>
+        </div>
+        <div class="checkout-step">
+          <div class="checkout-step-header"><div class="step-num">3</div><div class="step-title sans">PAYMENT DETAILS</div></div>
+          <div class="payment-methods" id="pay-methods">
+            <div class="pay-method active" onclick="selectPayMethod(this)"><i class="ti ti-credit-card" style="font-size:16px" aria-hidden="true"></i> Card</div>
+            <div class="pay-method" onclick="selectPayMethod(this)"><span style="font-weight:700; color:#003087;">Pay</span><span style="font-weight:700; color:#009cde;">Pal</span></div>
+            <div class="pay-method" onclick="selectPayMethod(this)">🍎 Pay</div>
+            <div class="pay-method" onclick="selectPayMethod(this)"><span style="font-weight:700;">G</span> Pay</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name on Card</label>
+            <input class="form-input" type="text" placeholder="Rose Petal">
+          </div>
+          <div class="form-group card-number-input">
+            <label class="form-label">Card Number</label>
+            <input class="form-input" type="text" placeholder="1234 5678 9012 3456" style="padding-right:80px;">
+            <div class="card-icons">💳</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="flex:1">
+              <label class="form-label">Expiry Date</label>
+              <input class="form-input" type="text" placeholder="MM / YY">
+            </div>
+            <div class="form-group" style="flex:1">
+              <label class="form-label">CVV</label>
+              <input class="form-input" type="text" placeholder="···">
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:10px; font-family:'Jost',sans-serif; font-size:13px; color:var(--tulipa-text-mid); cursor:pointer;">
+            <input type="checkbox" style="accent-color:var(--tulipa-rose);"> Save card for future purchases
+          </label>
+        </div>
+      </div>
+      <div class="checkout-summary">
+        <div class="order-summary-card">
+          <div class="order-summary-title sans">ORDER SUMMARY</div>
+          <div id="checkout-items"></div>
+          <div class="summary-totals">
+            <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+            <div class="summary-row"><span>Shipping</span><span style="color:var(--tulipa-pink-deep);">Free</span></div>
+            <div class="summary-row"><span>Tax (8%)</span><span id="checkout-tax">$0.00</span></div>
+            <div class="summary-row grand-total"><span>Total</span><span id="checkout-total">$0.00</span></div>
+          </div>
+          <div class="secure-badges">
+            <div class="secure-badge sans"><i class="ti ti-lock" aria-hidden="true"></i> SSL Secure</div>
+            <div class="secure-badge sans"><i class="ti ti-shield-check" aria-hidden="true"></i> Buyer Protected</div>
+          </div>
+          <button class="btn-place-order" onclick="placeOrder()">PLACE ORDER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGN IN MODAL -->
+  <div class="modal-overlay" id="signin-modal" style="display:none;" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('signin')"><i class="ti ti-x"></i></button>
+      <div class="modal-logo"><span class="modal-logo-name">TULIPA</span></div>
+      <div class="modal-tabs">
+        <div class="modal-tab active" onclick="switchTab('login', this)">Sign In</div>
+        <div class="modal-tab" onclick="switchTab('register', this)">Create Account</div>
+      </div>
+      <div id="login-form">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" placeholder="••••••••">
+        </div>
+        <div class="form-options">
+          <label class="form-check"><input type="checkbox"> Remember me</label>
+          <a class="form-link sans" style="font-size:12px;">Forgot password?</a>
+        </div>
+        <button class="btn-form" onclick="signIn()">SIGN IN</button>
+        <div class="form-divider sans">or continue with</div>
+        <button class="btn-social sans">🍎 Continue with Apple</button>
+        <button class="btn-social sans"><span style="font-weight:700; color:#4285F4;">G</span>&nbsp;Continue with Google</button>
+        <p class="form-footer-text sans">New to Tulipa? <a class="form-link" onclick="switchTab('register', null)">Create an account</a></p>
+      </div>
+      <div id="register-form" style="display:none;">
+        <div class="form-row">
+          <div class="form-group" style="flex:1"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="Rose"></div>
+          <div class="form-group" style="flex:1"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Petal"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+        <div class="form-group"><label class="form-label">Birthday (optional)</label><input class="form-input" type="date"></div>
+        <label style="display:flex; align-items:flex-start; gap:10px; font-family:'Jost',sans-serif; font-size:12px; color:var(--tulipa-text-light); margin-bottom:20px; cursor:pointer;">
+          <input type="checkbox" style="accent-color:var(--tulipa-rose); margin-top:2px;"> I agree to Tulipa's <a class="form-link">Terms of Service</a> and <a class="form-link">Privacy Policy</a>
+        </label>
+        <button class="btn-form" onclick="signIn()">CREATE ACCOUNT</button>
+        <p class="form-footer-text sans">Already have an account? <a class="form-link" onclick="switchTab('login', null)">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART SIDE PANEL -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-panel-header">
+      <h2 class="cart-panel-title">Your Bag</h2>
+      <button class="cart-panel-close" onclick="toggleCart()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items-list"></div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-promo">
+        <input type="text" placeholder="Promo code (TULIPA15)">
+        <button>APPLY</button>
+      </div>
+      <div class="cart-totals">
+        <div class="cart-total-row"><span class="sans">Subtotal</span><span class="sans" id="cart-subtotal">$0.00</span></div>
+        <div class="cart-total-row"><span class="sans">Shipping</span><span class="sans" style="color:var(--tulipa-pink-deep);">Calculated at checkout</span></div>
+        <div class="cart-total-row total"><span>Total</span><span id="cart-total">$0.00</span></div>
+      </div>
+      <button class="btn-checkout" onclick="goToCheckout()">PROCEED TO CHECKOUT</button>
+      <button class="btn-continue" onclick="toggleCart()">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"><i class="ti ti-check" style="font-size:16px;"></i> <span id="toast-msg">Added to bag</span></div>
+</div>
+
+<script>
+const products = [
+  { id:1, name:"Rose Radiance Serum", cat:"skincare", price:48, oldPrice:null, emoji:"🌸", badge:"bestseller", desc:"A lightweight vitamin C serum infused with damask rose water and hyaluronic acid. Brightens, hydrates, and visibly smooths skin within 4 weeks.", colors:["#E8A0B8","#F5C5A3","#ffffff"], isNew:false, isSale:false, rating:4.8, reviews:214 },
+  { id:2, name:"Petal Lip Tint", cat:"makeup", price:24, oldPrice:32, emoji:"💄", badge:"sale", desc:"A buildable, long-wear lip tint with a soft petal-matte finish. Enriched with rosehip oil to keep lips plump and comfortable all day.", colors:["#C96A8A","#8B3356","#E8A0B8","#D97B6A","#F5A58A"], isNew:false, isSale:true, rating:4.9, reviews:386 },
+  { id:3, name:"Tulip Glow Drops", cat:"skincare", price:36, oldPrice:null, emoji:"✨", badge:"new", desc:"A radiance-boosting face oil featuring tulip bulb extract and liquid gold micro-pearls. Mix into foundation or wear alone for a natural lit-from-within glow.", colors:["#FAD88A","#E8A0B8","#F5EAC5"], isNew:true, isSale:false, rating:4.7, reviews:91 },
+  { id:4, name:"Bloom Blush Palette", cat:"makeup", price:52, oldPrice:null, emoji:"🎨", badge:null, desc:"Five satin-finish shades from barely-there petal to deep rose, curated to complement every skin tone. Ultra-blendable mineral pigments.", colors:["#E8A0B8","#C96A8A","#8B3356","#F5C5A3","#FADADD"], isNew:false, isSale:false, rating:4.6, reviews:157 },
+  { id:5, name:"Jasmine Night Cream", cat:"skincare", price:68, oldPrice:null, emoji:"🌙", badge:"bestseller", desc:"A rich overnight repair cream with jasmine absolute, retinol complex, and ceramides. Wake up to visibly plumper, smoother skin.", colors:null, isNew:false, isSale:false, rating:4.9, reviews:302 },
+  { id:6, name:"Fleur Eau de Parfum", cat:"fragrance", price:88, oldPrice:null, emoji:"🌷", badge:"new", desc:"A luminous floral fragrance opening with bergamot and pink peony, settling into a warm base of sandalwood and white musk. 50ml.", colors:null, isNew:true, isSale:false, rating:4.8, reviews:128 },
+  { id:7, name:"Petal Soft Foundation", cat:"makeup", price:44, oldPrice:56, emoji:"🪞", badge:"sale", desc:"A skin-like medium-coverage foundation with SPF 30. Blurs pores and fine lines while treating skin with niacinamide and peptides. 30 shades.", colors:["#FAD4B0","#F0BB90","#D4956A","#B07040","#8B5030"], isNew:false, isSale:true, rating:4.5, reviews:543 },
+  { id:8, name:"Rose Body Butter", cat:"bodycare", price:38, oldPrice:null, emoji:"🧴", badge:null, desc:"A whipped, fast-absorbing body butter with Bulgarian rose oil, shea butter, and vitamin E. Leaves skin silky soft for 24 hours.", colors:null, isNew:false, isSale:false, rating:4.7, reviews:189 },
+  { id:9, name:"Hydra-Plump Eye Cream", cat:"skincare", price:56, oldPrice:null, emoji:"👁️", badge:"new", desc:"Target fine lines, dark circles, and puffiness with peptide-rich, caffeine-infused botanical eye cream. Cooling rose quartz rollerball applicator.", colors:null, isNew:true, isSale:false, rating:4.8, reviews:76 },
+  { id:10, name:"Blush & Glow Stick", cat:"makeup", price:28, oldPrice:null, emoji:"🌟", badge:null, desc:"A cream-to-powder blush and highlight duo in a twist-up stick. Perfectly pigmented, universally flattering, touch-up ready.", colors:["#F4B8C8","#E8A0B8","#C96A8A","#FAD88A"], isNew:false, isSale:false, rating:4.6, reviews:231 },
+  { id:11, name:"Botanical Micellar Water", cat:"skincare", price:22, oldPrice:28, emoji:"💧", badge:"sale", desc:"Ultra-gentle cleansing water infused with blue cornflower and aloe vera. Removes makeup, excess oil, and impurities without stripping.", colors:null, isNew:false, isSale:true, rating:4.4, reviews:418 },
+  { id:12, name:"Velvet Matte Lipstick", cat:"makeup", price:26, oldPrice:null, emoji:"💋", badge:null, desc:"Intensely pigmented matte lipstick enriched with vitamin E and evening primrose oil. All-day wear without drying. 18 shades.", colors:["#8B3356","#C96A8A","#E8A0B8","#A0182F","#5C0A20"], isNew:false, isSale:false, rating:4.7, reviews:673 },
+  { id:13, name:"Tulipa Shower Gel", cat:"bodycare", price:18, oldPrice:null, emoji:"🛁", badge:"new", desc:"A luxurious, skin-conditioning shower gel with tulip extract, coconut milk, and sweet almond oil. Light floral scent lingers softly.", colors:null, isNew:true, isSale:false, rating:4.5, reviews:143 },
+  { id:14, name:"Aura Facial Mist", cat:"skincare", price:32, oldPrice:null, emoji:"💨", badge:null, desc:"A refreshing setting and hydrating mist with rosewater, glycerin, and marine collagen. Locks in moisture and extends makeup wear.", colors:null, isNew:false, isSale:false, rating:4.6, reviews:261 },
+  { id:15, name:"Bloom Perfume Oil", cat:"fragrance", price:42, oldPrice:null, emoji:"🌺", badge:null, desc:"A concentrated roller perfume oil with rose, ylang ylang, and amber notes. Long-lasting, skin-warming, alcohol-free formula.", colors:null, isNew:false, isSale:false, rating:4.9, reviews:184 },
+  { id:16, name:"Silk Radiance Primer", cat:"makeup", price:34, oldPrice:42, emoji:"🪄", badge:"sale", desc:"A blurring, pore-minimizing primer with silk proteins and rosa centifolia extract. Creates a flawless canvas for all-day wear.", colors:null, isNew:false, isSale:true, rating:4.5, reviews:297 },
+  { id:17, name:"Petal Body Scrub", cat:"bodycare", price:30, oldPrice:null, emoji:"🌿", badge:"new", desc:"A gentle exfoliating sugar scrub with real rose petals, jojoba beads, and sweet almond oil. Buffs away dullness for silky, glowing skin.", colors:null, isNew:true, isSale:false, rating:4.7, reviews:102 },
+  { id:18, name:"Luminous Setting Powder", cat:"makeup", price:38, oldPrice:null, emoji:"🌟", badge:null, desc:"An ultra-finely milled setting and finishing powder with light-reflecting pigments. Controls shine, perfects texture, and adds a veil of radiance.", colors:["#FAF0E0","#F5DCC0","#E8C8A0","#C8A882"], isNew:false, isSale:false, rating:4.6, reviews:219 }
+];
+
+let cart = [];
+let detailQty = 1;
+let currentDetailProduct = null;
+let activeFilter = 'all';
+
+function renderStars(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5 ? 1 : 0;
+  return '★'.repeat(full) + (half ? '⯨' : '') + '☆'.repeat(5 - full - half);
+}
+
+function createProductCard(p, grid) {
+  const div = document.createElement('div');
+  div.className = 'product-card';
+  const bg = p.cat === 'skincare' ? '#FEF0F5' : p.cat === 'makeup' ? '#FDF0F8' : p.cat === 'fragrance' ? '#F5F0FE' : '#F0F8EE';
+  div.innerHTML = `
+    <div class="product-img" style="background:${bg};">
+      ${p.badge ? `<div class="product-badge ${p.isNew?'new':p.isSale?'sale':''}">${p.badge.toUpperCase()}</div>` : ''}
+      <div class="product-wishlist" onclick="event.stopPropagation(); wishlistToggle(this)">♡</div>
+      <span style="font-size:52px;">${p.emoji}</span>
+    </div>
+    <div class="product-info">
+      <div class="product-cat sans">${p.cat}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-stars sans">${renderStars(p.rating)} <span>(${p.reviews})</span></div>
+      <div class="product-price-row">
+        <div><span class="product-price sans">$${p.price}</span>${p.oldPrice?`<span class="product-old-price sans">$${p.oldPrice}</span>`:''}</div>
+        <button class="product-add" onclick="event.stopPropagation(); addToCart(${p.id})">+</button>
+      </div>
+    </div>`;
+  div.onclick = () => showDetail(p);
+  grid.appendChild(div);
+}
+
+function renderFeatured() {
+  const g = document.getElementById('featured-grid');
+  g.innerHTML = '';
+  products.filter(p => p.badge === 'bestseller' || p.reviews > 200).slice(0,6).forEach(p => createProductCard(p, g));
+}
+
+function renderNewArrivals() {
+  const g = document.getElementById('new-arrivals-grid');
+  g.innerHTML = '';
+  products.filter(p => p.isNew).slice(0,4).forEach(p => createProductCard(p, g));
+}
+
+function renderAll(filter) {
+  const g = document.getElementById('all-products-grid');
+  g.innerHTML = '';
+  let list = products;
+  if (filter && filter !== 'all') {
+    if (filter === 'sale') list = products.filter(p => p.isSale);
+    else list = products.filter(p => p.cat === filter);
+  }
+  list.forEach(p => createProductCard(p, g));
+}
+
+function applyFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAll(f);
+}
+
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+function filterAndShow(cat) {
+  document.getElementById('nav-links').classList.remove('open');
+  showPage('products');
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => { b.classList.toggle('active', b.textContent.toLowerCase() === cat); });
+  renderAll(cat);
+}
+
+function showPage(id) {
+  document.getElementById('nav-links').classList.remove('open');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'products') renderAll(activeFilter);
+  if (id === 'checkout') renderCheckout();
+}
+
+function showDetail(p) {
+  currentDetailProduct = p;
+  detailQty = 1;
+  document.getElementById('detail-breadcrumb').textContent = p.name;
+  document.getElementById('detail-cat').textContent = p.cat.charAt(0).toUpperCase() + p.cat.slice(1);
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-img').textContent = p.emoji;
+  document.getElementById('detail-img').style.fontSize = '120px';
+  document.getElementById('detail-price').textContent = '$' + p.price;
+  document.getElementById('detail-old').textContent = p.oldPrice ? '$' + p.oldPrice : '';
+  document.getElementById('detail-desc').textContent = p.desc;
+  document.getElementById('qty-display').textContent = '1';
+  const shadesSection = document.getElementById('detail-shades-section');
+  if (p.colors) {
+    shadesSection.style.display = 'block';
+    const sw = shadesSection.querySelector('.shade-swatches');
+    sw.innerHTML = p.colors.map((c,i) => `<div class="shade ${i===0?'active':''}" style="background:${c};" onclick="selectShade(this)"></div>`).join('');
+  } else { shadesSection.style.display = 'none'; }
+  const thumbs = document.getElementById('detail-thumbs');
+  thumbs.innerHTML = [p.emoji, '🌿', '✨'].map((e,i) => `<div class="detail-thumb ${i===0?'active':''}">${e}</div>`).join('');
+  showPage('detail');
+}
+
+function selectShade(el) {
+  el.closest('.shade-swatches').querySelectorAll('.shade').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function changeQty(d) {
+  detailQty = Math.max(1, detailQty + d);
+  document.getElementById('qty-display').textContent = detailQty;
+}
+
+function addFromDetail() {
+  if (!currentDetailProduct) return;
+  for (let i = 0; i < detailQty; i++) addToCart(currentDetailProduct.id, false);
+  showToast(`${currentDetailProduct.name} added to bag!`);
+}
+
+function addToCart(id, toast = true) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCartUI();
+  if (toast) showToast(p.name + ' added to bag!');
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+  const list = document.getElementById('cart-items-list');
+  if (cart.length === 0) {
+    list.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon">🛍️</div><p class="empty-cart-text sans">Your bag is empty.<br>Discover something beautiful.</p><button class="btn-primary" style="font-size:12px;letter-spacing:1.5px;" onclick="toggleCart(); showPage('products');">SHOP NOW</button></div>`;
+    document.getElementById('cart-footer').style.display = 'none';
+    return;
+  }
+  document.getElementById('cart-footer').style.display = 'block';
+  list.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <div class="cart-item-img">${c.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name sans">${c.name}</div>
+        <div class="cart-item-sub sans">${c.cat.charAt(0).toUpperCase()+c.cat.slice(1)}</div>
+        <div class="cart-item-bottom">
+          <span class="cart-item-price sans">$${(c.price * c.qty).toFixed(2)}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="cart-item-qty sans">
+              <button class="cart-qty-btn" onclick="updateCartQty(${c.id}, -1)">−</button>
+              <span>${c.qty}</span>
+              <button class="cart-qty-btn" onclick="updateCartQty(${c.id}, 1)">+</button>
+            </div>
+            <button class="cart-remove" onclick="removeFromCart(${c.id})"><i class="ti ti-trash" style="font-size:16px;" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  const sub = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  document.getElementById('cart-subtotal').textContent = '$' + sub.toFixed(2);
+  document.getElementById('cart-total').textContent = '$' + sub.toFixed(2);
+}
+
+function updateCartQty(id, d) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function toggleCart() {
+  document.getElementById('cart-panel').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+}
+
+function goToCheckout() {
+  if (cart.length === 0) return;
+  toggleCart();
+  showPage('checkout');
+}
+
+function renderCheckout() {
+  const items = document.getElementById('checkout-items');
+  items.innerHTML = cart.map(c => `
+    <div class="summary-item">
+      <div class="summary-item-img">${c.emoji}<div class="summary-item-qty-badge">${c.qty}</div></div>
+      <span class="summary-item-name sans">${c.name}</span>
+      <span class="summary-item-price sans">$${(c.price*c.qty).toFixed(2)}</span>
+    </div>`).join('') || '<p class="sans" style="color:var(--tulipa-text-light);font-size:13px;padding:12px 0;">No items</p>';
+  const sub = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  const tax = sub * 0.08;
+  document.getElementById('checkout-subtotal').textContent = '$' + sub.toFixed(2);
+  document.getElementById('checkout-tax').textContent = '$' + tax.toFixed(2);
+  document.getElementById('checkout-total').textContent = '$' + (sub + tax).toFixed(2);
+}
+
+function placeOrder() {
+  const main = document.getElementById('checkout-main');
+  main.innerHTML = `<div style="grid-column:1/-1;"><div class="success-banner"><div class="success-icon">🌷</div><h2 class="success-title">Order Placed!</h2><p class="success-sub sans">Thank you for your Tulipa order.<br>You'll receive a confirmation email shortly.<br><br><strong>Order #TLP-${Math.floor(Math.random()*90000+10000)}</strong></p><br><button class="btn-primary" onclick="cart=[]; updateCartUI(); showPage('home');" style="font-size:12px;letter-spacing:2px;">CONTINUE SHOPPING</button></div></div>`;
+  cart = [];
+  updateCartUI();
+}
+
+function showModal(type) {
+  document.getElementById(type + '-modal').style.display = 'flex';
+}
+function closeModal(type) {
+  document.getElementById(type + '-modal').style.display = 'none';
+}
+function closeModalOutside(e) {
+  if (e.target === e.currentTarget) e.currentTarget.style.display = 'none';
+}
+
+function switchTab(tab, btn) {
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    const tabs = document.querySelectorAll('.modal-tab');
+    tabs.forEach(t => { if ((tab === 'login' && t.textContent.includes('Sign')) || (tab === 'register' && t.textContent.includes('Create'))) t.classList.add('active'); });
+  }
+}
+
+function signIn() {
+  closeModal('signin');
+  showToast('Welcome to Tulipa! 🌸');
+  const btn = document.querySelector('.nav-btn');
+  if (btn) { btn.innerHTML = '<i class="ti ti-user-check" aria-hidden="true"></i> <span>My Account</span>'; }
+}
+
+function selectPayMethod(el) {
+  document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function wishlistToggle(el) {
+  el.textContent = el.textContent === '♡' ? '♥' : '♡';
+  el.style.color = el.textContent === '♥' ? 'var(--tulipa-pink-deep)' : '';
+  showToast(el.textContent === '♥' ? 'Added to wishlist ♥' : 'Removed from wishlist');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+const marqueeItems = ['CRUELTY FREE','VEGAN FORMULAS','BOTANICAL INGREDIENTS','FREE SHIPPING $65+','CLEAN BEAUTY','DERMATOLOGIST TESTED','SUSTAINABLE PACKAGING','PETAL SOFT FINISH'];
+const mi = document.getElementById('marqueeInner');
+[...marqueeItems,...marqueeItems].forEach(item => {
+  const el = document.createElement('div');
+  el.className = 'marquee-item sans';
+  el.innerHTML = `<div class="marquee-dot"></div>${item}<div class="marquee-dot"></div>`;
+  mi.appendChild(el);
+});
+
+renderFeatured();
+renderNewArrivals();
+renderAll('all');
+updateCartUI();
+</script>
